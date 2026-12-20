@@ -200,3 +200,48 @@ $("scrim").addEventListener("click",closeLetter);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("is-visible"))closeLetter();});
 updateDailyCounter();
 renderCalendar();
+(() => {
+  const STORAGE_KEY = "calendario_cartas_vistas_v1";
+
+  const leerVistas = () => {
+    try {
+      return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").map(String));
+    } catch {
+      return new Set();
+    }
+  };
+
+  const guardarVista = (id) => {
+    if (!id) return;
+    const vistas = leerVistas();
+    vistas.add(String(id));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...vistas]));
+    pintarVistas();
+  };
+
+  const obtenerIdTarjeta = (card, idx) =>
+    card.dataset.day || card.dataset.id || card.getAttribute("aria-label") || String(idx);
+
+  const pintarVistas = () => {
+    const vistas = leerVistas();
+    const cards = [...document.querySelectorAll(".day-card")];
+    cards.forEach((card, idx) => {
+      const id = obtenerIdTarjeta(card, idx);
+      card.classList.toggle("is-opened", vistas.has(id));
+    });
+  };
+
+  document.addEventListener("click", (e) => {
+    const card = e.target.closest(".day-card");
+    if (!card || card.disabled) return;
+    const cards = [...document.querySelectorAll(".day-card")];
+    const idx = cards.indexOf(card);
+    guardarVista(obtenerIdTarjeta(card, idx));
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", pintarVistas);
+  } else {
+    pintarVistas();
+  }
+})();
