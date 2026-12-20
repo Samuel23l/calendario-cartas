@@ -5,35 +5,16 @@ body{
   margin:0;
   color:var(--ink);
   font-family:"DM Sans",sans-serif;
-  background:#f8eef0;
-  min-height:100vh;
-  position:relative;
+  background:#f8eef0 url("assets/fondo-collage.png") center top / cover no-repeat;
+  min-height:100dvh;
   overflow-x:hidden;
-}
-/* Capa de fondo estable (evita saltos y reacomodos en móvil) */
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-2;
-  background:url("assets/fondo-collage.png") center top / cover no-repeat;
-  pointer-events:none;
-}
-/* Velo suave para que las tarjetas y textos se lean bien */
-body::after{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  background:rgba(248,238,240,0.32);
-  pointer-events:none;
 }
 button{font:inherit}
 .page-shell{width:min(920px,92%);margin:auto;padding:56px 0 32px}
 .hero{
   text-align:center;
   margin:0 auto 40px;
-  background:rgba(255,250,248,0.78);
+  background:rgba(255,250,248,0.82);
   backdrop-filter:blur(4px);
   border:1px solid rgba(234,216,221,0.85);
   border-radius:18px;
@@ -51,7 +32,7 @@ button{font:inherit}
 .calendar-section{
   max-width:790px;
   margin:auto;
-  background:rgba(255,250,248,0.82);
+  background:rgba(255,250,248,0.86);
   backdrop-filter:blur(4px);
   border:1px solid rgba(234,216,221,0.9);
   border-radius:18px;
@@ -144,7 +125,7 @@ button{font:inherit}
 .design-holiday .letter-mark,.design-holiday .letter-ending strong{color:#a28a5d}
 .design-holiday .letter-rule:before,.design-holiday .letter-rule:after{background:#d9c9a7}
 
-/* Fotos dentro de las cartas: siempre completas */
+/* Fotos dentro de las cartas: completas */
 .photo-area{margin:25px auto 5px;max-width:340px}
 .photo-area[hidden]{display:none}
 .photo-polaroid{width:min(260px,90%);margin:0 auto;padding:10px 10px 31px;background:#fff;box-shadow:0 5px 18px #6b4c4c22;transform:rotate(-2deg)}
@@ -161,12 +142,18 @@ button{font:inherit}
 .photo-wide img{display:block;max-width:100%;width:100%;height:auto;object-fit:contain;background:#f3ece8}
 .photo-wide figcaption{text-align:center;font:italic 16px "Parisienne",cursive;color:#927780;margin-top:8px}
 
-/* Imagen de carta completa (como la del 19) */
+/* Imagen de carta completa */
 .photo-full{width:100%;margin:0 auto;padding:0;background:transparent;box-shadow:none}
 .photo-full img{display:block;max-width:100%;width:100%;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 8px 24px rgba(59,41,46,0.16)}
 .photo-area.is-full{max-width:100%;margin:14px auto 6px}
 
 @media(max-width:650px){
+  body{
+    background-attachment:scroll;
+    background-size:100% auto;
+    background-repeat:repeat-y;
+    background-position:center top;
+  }
   .page-shell{padding-top:42px}
   .calendar-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .day-card{min-height:124px}
