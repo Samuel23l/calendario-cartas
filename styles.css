@@ -1,0 +1,167 @@
+*{box-sizing:border-box}
+:root{--ink:#59484c;--muted:#9a858a;--rose:#c18496;--paper:#fffaf7;--line:#ead9dc}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f8eef0;color:var(--ink);font-family:"DM Sans",sans-serif}
+button{font:inherit}
+.page-shell{width:min(920px,92%);margin:auto;padding:56px 0 32px}
+.hero{text-align:center;margin-bottom:58px}
+.kicker,.section-kicker{font-size:9px;letter-spacing:3px;color:#b17f8d;font-weight:600}
+.hero h1{font:400 clamp(58px,10vw,88px)/1.1 "Parisienne",cursive;color:#a66d7e;margin:12px 0 5px}
+.hero h1 span{font:400 28px "Playfair Display",serif;margin-left:8px}
+.hero-copy{font:italic 15px "Playfair Display",serif;color:#927c82;margin:10px 0 23px}
+.date-caption{display:flex;align-items:center;justify-content:center;gap:12px;font-size:9px;letter-spacing:2px;color:#ad8d95}
+.date-caption span{width:25px;height:1px;background:#d8b5bf}
+.daily-counter{margin:16px auto 0;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;padding:8px 16px;border-radius:999px;background:rgba(255,252,250,0.72);border:1px solid rgba(189,130,147,0.35);font-size:12px;color:#59464b}
+.daily-counter strong{font-weight:600;color:#7d4d5c}
+.calendar-section{max-width:790px;margin:auto}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:23px}
+.section-heading h2{font:400 27px "Playfair Display",serif;margin:5px 0 0}
+.section-kicker{font-size:8px;margin:0}
+.section-note{font:italic 12px "Playfair Display",serif;color:#a58b91;margin:0 0 4px}
+.calendar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.day-card{min-height:139px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;border:1px solid #ead8dd;border-radius:13px;background:#fffaf8;color:var(--ink);cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;overflow:hidden}
+.day-card:not(:disabled):hover{transform:translateY(-4px);box-shadow:0 10px 25px #9f75801b;border-color:#d6aab6}
+.day-card:disabled{cursor:not-allowed;opacity:.52}
+.day-date{font-size:10px;letter-spacing:.6px;color:#a68b92}
+.envelope{width:48px;height:34px;border:1px solid #c894a3;border-radius:4px;background:#f5e3e8;position:relative;display:grid;place-items:center;color:#ad7184;font-size:15px}
+.envelope:before{content:"";position:absolute;inset:0;border-left:23px solid transparent;border-right:23px solid transparent;border-top:17px solid #e9cbd3}
+.envelope span{position:relative;z-index:1;margin-top:9px}
+.day-caption{font-size:10px;color:#a1848c}
+.day-card.is-opened{background:#f8edf0}
+.day-card.is-christmas{background:#f8f5ec;border-color:#ded1b6}
+.day-card.is-christmas .envelope{background:#eee5d2;border-color:#bca77e;color:#917b50}
+.day-card.is-christmas .envelope:before{border-top-color:#dfd2b7}
+.day-card.is-newyear{background:#f8f1e8;border-color:#d8c4a6}
+.day-card.is-newyear .envelope{background:#eee1ca;border-color:#b99d70;color:#94784b}
+.progress-wrap{width:min(330px,90%);margin:34px auto 0}
+.progress-copy{display:flex;justify-content:space-between;font-size:10px;color:#9c858b;margin-bottom:8px}
+.progress-track{height:4px;background:#eadce0;border-radius:10px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:#bd8293;transition:width .3s}
+.page-footer{text-align:center;margin-top:58px;color:#a68b92;font:italic 13px "Playfair Display",serif}
+.page-footer span{color:#c18496}
+
+/* Carta modal */
+.overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}
+.overlay.is-visible{display:flex}
+.overlay-scrim{position:absolute;inset:0;border:0;background:#302329a6;backdrop-filter:blur(5px);cursor:pointer}
+.letter-window{position:relative;z-index:1;width:min(620px,100%);max-height:92vh;overflow:auto;animation:letterIn .28s ease both;box-shadow:0 24px 80px #20151a55;border-radius:7px}
+@keyframes letterIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.close-letter{position:sticky;top:9px;float:right;z-index:3;margin:8px 12px -40px 0;width:32px;height:32px;border:0;border-radius:50%;background:#fff9;color:#8e7079;font-size:25px;line-height:1;cursor:pointer}
+.letter-paper{min-height:450px;background:#fffaf6;padding:48px clamp(22px,7vw,64px) 38px}
+.paper-topline{display:flex;justify-content:space-between;gap:12px;font-size:9px;letter-spacing:1.5px;color:#a48a8e;text-transform:uppercase}
+.paper-content{max-width:480px;margin:auto}
+.letter-mark{text-align:center;font-size:25px;color:#c18496;margin:27px 0 7px}
+.letter-eyebrow{text-align:center;font-size:8px;letter-spacing:2.5px;color:#ad8992}
+.letter-paper h2{text-align:center;font:400 31px "Playfair Display",serif;margin:8px 0 0;color:#6d555c}
+.letter-rule{display:flex;align-items:center;gap:12px;margin:22px auto 27px;width:100%;color:#c69aa5}
+.letter-rule:before,.letter-rule:after{content:"";height:1px;background:#ead7dc;flex:1}
+.letter-rule span{font-size:11px}
+.letter-body{font:15px/1.9 "Playfair Display",serif;color:#66545a;white-space:pre-line}
+.letter-ending{margin-top:30px;display:flex;flex-direction:column;gap:2px;color:#9a7b83;font:italic 14px "Playfair Display",serif}
+.letter-ending strong{font:26px "Parisienne",cursive;color:#b47b8c}
+.song-area{border-top:1px solid #ecdee1;margin-top:30px;padding-top:17px}
+.song-label{display:flex;justify-content:center;align-items:center;gap:8px;color:#9b7883;font-size:10px}
+.song-label span:first-child{font-size:17px}
+.song-player{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.song-player p{text-align:center;color:#aa969a;font-size:10px;padding:8px}
+.song-player iframe{width:100%;height:180px;border:0;border-radius:8px}
+.song-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#f6e7ec;color:#7d4d5c;font-size:12px;font-weight:500;text-decoration:none;border:1px solid #e1c3cc}
+
+/* Mini tarjeta de música con portada pequeña */
+.song-card{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#fffaf8;border:1px solid #ead8dd;text-align:left}
+.song-cover{width:48px;height:48px;flex:0 0 48px;border-radius:8px;object-fit:cover;box-shadow:0 3px 10px rgba(59,41,46,0.14)}
+.song-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.song-title{font-size:12px;font-weight:600;color:#59484c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-meta audio{width:100%;height:32px}
+@media(max-width:480px){.song-card{padding:8px 10px;gap:10px}.song-cover{width:42px;height:42px;flex-basis:42px}}
+
+/* Modo limpio para la carta 19 */
+.letter-window.is-clean-image .letter-paper{padding:20px clamp(12px,4vw,24px) 24px;min-height:auto}
+.letter-window.is-clean-image .paper-topline,.letter-window.is-clean-image .letter-mark,.letter-window.is-clean-image .letter-eyebrow,.letter-window.is-clean-image h2,.letter-window.is-clean-image .letter-rule,.letter-window.is-clean-image .letter-ending{display:none}
+.letter-window.is-clean-image .photo-area.is-full{margin:22px auto 18px}
+
+/* Composiciones distintas: cambian estructura, papel y pequeños detalles */
+.design-rose .letter-paper{background:#fff7f8;border:1px solid #f0dce1}
+.design-rose .letter-mark{color:#c27f94}
+.design-scrap .letter-paper{background-color:#fff9ed;background-image:radial-gradient(#dfcfb6 0.65px,transparent .65px);background-size:17px 17px;border:8px solid #f0e6d5;outline:1px solid #e4d4bd;outline-offset:-13px}
+.design-scrap .paper-content{background:#fffaf0e8;padding:10px 14px 18px;transform:rotate(-.25deg)}
+.design-scrap .letter-body{padding:13px 15px;border-left:2px solid #d7b9a0;background:#fffdf7}
+.design-blue .letter-paper{background:#f6f9fc;border:1px solid #dce7ef}
+.design-blue .letter-mark,.design-blue .letter-ending strong{color:#7d9eb4}
+.design-blue .letter-rule:before,.design-blue .letter-rule:after{background:#d7e4ec}
+.design-lavender .letter-paper{background:#faf7ff;border:1px solid #e6def0}
+.design-lavender .letter-mark,.design-lavender .letter-ending strong{color:#9c89b6}
+.design-minimal .letter-paper{background:#fff;border:1px solid #ece9e5}
+.design-minimal .letter-mark{font-size:17px;color:#b4a3a5}
+.design-minimal .letter-body{font-family:"DM Sans",sans-serif;font-size:14px;line-height:2;color:#70666a}
+.design-traditional .letter-paper{background:#fffdf7;border:1px solid #e8dcc8}
+.design-traditional .paper-content{max-width:430px}
+.design-traditional .letter-body{line-height:2.05}
+.design-holiday .letter-paper{background:#faf7ee;border:6px double #c8b78e}
+.design-holiday .letter-mark,.design-holiday .letter-ending strong{color:#a28a5d}
+.design-holiday .letter-rule:before,.design-holiday .letter-rule:after{background:#d9c9a7}
+
+/* Fotos originales dentro de composiciones tipo polaroid / álbum */
+.photo-area{margin:25px auto 5px;max-width:340px}
+.photo-area[hidden]{display:none}
+.photo-polaroid{width:min(260px,90%);margin:0 auto;padding:10px 10px 31px;background:#fff;box-shadow:0 5px 18px #6b4c4c22;transform:rotate(-2deg)}
+.photo-polaroid img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;background:#f3ece8}
+.photo-polaroid figcaption{text-align:center;margin-top:9px;font:italic 17px "Parisienne",cursive;color:#8e7078}
+.photo-note{font:italic 12px "Playfair Display",serif;color:#9b7f85;text-align:center;margin:13px 0 0}
+.photo-album{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.photo-album figure{margin:0;padding:7px 7px 22px;background:#fff;box-shadow:0 3px 13px #6b4c4c1c}
+.photo-album figure:first-child{transform:rotate(-2deg)}
+.photo-album figure:last-child{transform:rotate(2deg);margin-top:22px}
+.photo-album img{display:block;width:100%;height:auto;max-height:270px;object-fit:contain;background:#f3ece8}
+.photo-album figcaption{text-align:center;font:italic 14px "Parisienne",cursive;color:#927780;margin-top:7px}
+.photo-wide{width:100%;margin:0;padding:8px 8px 25px;background:#fff;box-shadow:0 4px 15px #6b4c4c20;transform:rotate(.6deg)}
+.photo-wide img{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;background:#f3ece8}
+.photo-wide figcaption{text-align:center;font:italic 16px "Parisienne",cursive;color:#927780;margin-top:8px}
+
+@media(max-width:650px){body{background-attachment:scroll}.page-shell{padding-top:42px}.calendar-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.day-card{min-height:124px}.section-heading{align-items:start;flex-direction:column}.section-note{margin-top:-7px}.letter-window{max-height:94vh}.letter-paper{padding:42px 22px 30px}}
+@media(max-width:370px){.calendar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Fondo collage en toda la página */
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:"DM Sans",sans-serif;
+  background:url("assets/fondo-collage.png") center / cover fixed no-repeat;
+  min-height:100vh;
+}
+
+.hero{
+  background:rgba(255,250,248,0.72);
+  backdrop-filter:blur(4px);
+  border:1px solid rgba(234,216,221,0.85);
+  border-radius:18px;
+  padding:28px 20px;
+  max-width:680px;
+  margin:0 auto 40px;
+}
+.calendar-section{
+  background:rgba(255,250,248,0.78);
+  backdrop-filter:blur(4px);
+  border:1px solid rgba(234,216,221,0.9);
+  border-radius:18px;
+  padding:28px 24px 32px;
+}
+/* Imagen de carta completa (como la del 19) */
+.photo-full{
+  width:100%;
+  margin:0 auto;
+  padding:0;
+  background:transparent;
+  box-shadow:none;
+}
+.photo-full img{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:10px;
+  box-shadow:0 8px 24px rgba(59,41,46,0.16);
+}
+.photo-area.is-full{
+  max-width:100%;
+  margin:14px auto 6px;
+}

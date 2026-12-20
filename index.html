@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7c5c48">
+  <title>Para mi Alli ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Parisienne&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="hero">
+      <p class="kicker">UN DETALLE HECHO PARA TI</p>
+      <h1>Para mi Alli<span>♡</span></h1>
+      <p class="hero-copy">cartas diarias ♡</p>
+      <div class="date-caption"><span></span> 20 DICIEMBRE — 1 ENERO <span></span></div>
+      <div class="daily-counter" id="dailyCounter" aria-live="polite">
+        <span class="counter-label">Hoy:</span>
+        <strong id="todayDateText"></strong>
+        <span class="counter-sep">·</span>
+        <span id="countdownText"></span>
+      </div>
+    </header>
+
+    <section class="calendar-section" aria-labelledby="calendarTitle">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">NUESTRO PEQUEÑO CALENDARIO</p>
+          <h2 id="calendarTitle">Un sobre cada día</h2>
+        </div>
+        <p class="section-note">Abre el que tenga su día ✧</p>
+      </div>
+      <div id="calendar" class="calendar-grid"></div>
+      <div class="progress-wrap">
+        <div class="progress-copy"><span>Cartitas abiertas</span><span id="progressText">0 / 14</span></div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      </div>
+    </section>
+
+    <footer class="page-footer">Hecho con cariño <span>♥</span></footer>
+  </main>
+
+  <div id="letterOverlay" class="overlay" aria-hidden="true">
+    <button class="overlay-scrim" id="scrim" aria-label="Cerrar carta"></button>
+    <article class="letter-window" id="letterWindow" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+      <button class="close-letter" id="closeLetter" aria-label="Cerrar">×</button>
+      <div class="letter-paper" id="letterPaper">
+        <div class="paper-topline"><span id="letterDate"></span><span id="letterNumber"></span></div>
+        <div class="paper-content" id="paperContent">
+          <div class="letter-mark" id="letterMark">♡</div>
+          <p class="letter-eyebrow" id="letterEyebrow">UNA CARTITA PARA TI</p>
+          <h2 id="letterTitle">Para ti</h2>
+          <div class="letter-rule" id="letterRule"><span>✦</span></div>
+          <div id="letterBody" class="letter-body"></div>
+          <div id="photoArea" class="photo-area" hidden></div>
+          <div class="letter-ending" id="letterEnding">
+            <span>Con cariño,</span>
+            <strong>♡</strong>
+          </div>
+          <section class="song-area">
+            <div class="song-label"><span>♫</span><span>una canción que suena en mi cabeza cuando me miras</span></div>
+            <div id="songPlayer" class="song-player"><p>La canción de este día aparecerá aquí.</p></div>
+          </section>
+        </div>
+      </div>
+    </article>
+  </div>
+</body>
+</html>
