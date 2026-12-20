@@ -6,49 +6,22 @@ body{
   color:var(--ink);
   font-family:"DM Sans",sans-serif;
   background:#f8eef0;
-  min-height:100dvh;
+  min-height:100vh;
   overflow-x:hidden;
-  position:relative;
 }
-/* Fondo estable: evita el bug de fixed + barras retráctiles en celular */
-.bg-collage{
-  position:fixed;
-  top:0;
-  left:0;
-  width:100vw;
-  height:100svh;
-  z-index:-2;
-  background:#f8eef0 url("assets/fondo-collage.png") center top / cover no-repeat;
-  pointer-events:none;
-  transform:translateZ(0);
-}
-body::before{
-  content:"";
-  position:fixed;
-  top:0;
-  left:0;
-  width:100vw;
-  height:100svh;
-  z-index:-2;
-  background:#f8eef0 url("assets/fondo-collage.png") center top / cover no-repeat;
-  pointer-events:none;
-}
-body::after{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  background:rgba(248,238,240,0.28);
-  pointer-events:none;
+/* En celular: fondo sólido estable sin estiramientos ni saltos al hacer scroll */
+@media (min-width:651px){
+  body{
+    background:#f8eef0 url("assets/fondo-collage.png") center top / cover fixed no-repeat;
+  }
 }
 button{font:inherit}
 .page-shell{width:min(920px,92%);margin:auto;padding:56px 0 32px}
 .hero{
   text-align:center;
   margin:0 auto 40px;
-  background:rgba(255,250,248,0.84);
-  backdrop-filter:blur(4px);
-  border:1px solid rgba(234,216,221,0.85);
+  background:rgba(255,250,248,0.92);
+  border:1px solid rgba(234,216,221,0.9);
   border-radius:18px;
   padding:28px 20px;
   max-width:680px;
@@ -59,14 +32,13 @@ button{font:inherit}
 .hero-copy{font:italic 15px "Playfair Display",serif;color:#927c82;margin:10px 0 23px}
 .date-caption{display:flex;align-items:center;justify-content:center;gap:12px;font-size:9px;letter-spacing:2px;color:#ad8d95}
 .date-caption span{width:25px;height:1px;background:#d8b5bf}
-.daily-counter{margin:16px auto 0;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;padding:8px 16px;border-radius:999px;background:rgba(255,252,250,0.72);border:1px solid rgba(189,130,147,0.35);font-size:12px;color:#59464b}
+.daily-counter{margin:16px auto 0;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;padding:8px 16px;border-radius:999px;background:#fffcfa;border:1px solid rgba(189,130,147,0.35);font-size:12px;color:#59464b}
 .daily-counter strong{font-weight:600;color:#7d4d5c}
 .calendar-section{
   max-width:790px;
   margin:auto;
-  background:rgba(255,250,248,0.88);
-  backdrop-filter:blur(4px);
-  border:1px solid rgba(234,216,221,0.9);
+  background:rgba(255,250,248,0.94);
+  border:1px solid rgba(234,216,221,0.95);
   border-radius:18px;
   padding:28px 24px 32px;
 }
@@ -97,7 +69,7 @@ button{font:inherit}
 .page-footer{text-align:center;margin-top:58px;color:#a68b92;font:italic 13px "Playfair Display",serif}
 .page-footer span{color:#c18496}
 
-/* Carta modal */
+/* Modal */
 .overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}
 .overlay.is-visible{display:flex}
 .overlay-scrim{position:absolute;inset:0;border:0;background:#302329a6;backdrop-filter:blur(5px);cursor:pointer}
@@ -124,7 +96,7 @@ button{font:inherit}
 .song-player iframe{width:100%;height:180px;border:0;border-radius:8px}
 .song-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#f6e7ec;color:#7d4d5c;font-size:12px;font-weight:500;text-decoration:none;border:1px solid #e1c3cc}
 
-/* Mini tarjeta de música */
+/* Audio */
 .song-card{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#fffaf8;border:1px solid #ead8dd;text-align:left}
 .song-cover{width:48px;height:48px;flex:0 0 48px;border-radius:8px;object-fit:contain;background:#f3ece8;box-shadow:0 3px 10px rgba(59,41,46,0.14)}
 .song-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
@@ -132,12 +104,12 @@ button{font:inherit}
 .song-meta audio{width:100%;height:32px}
 @media(max-width:480px){.song-card{padding:8px 10px;gap:10px}.song-cover{width:42px;height:42px;flex-basis:42px}}
 
-/* Modo limpio para la carta 19 */
+/* Carta limpia */
 .letter-window.is-clean-image .letter-paper{padding:20px clamp(12px,4vw,24px) 24px;min-height:auto}
 .letter-window.is-clean-image .paper-topline,.letter-window.is-clean-image .letter-mark,.letter-window.is-clean-image .letter-eyebrow,.letter-window.is-clean-image h2,.letter-window.is-clean-image .letter-rule,.letter-window.is-clean-image .letter-ending{display:none}
 .letter-window.is-clean-image .photo-area.is-full{margin:22px auto 18px}
 
-/* Composiciones */
+/* Estilos de carta */
 .design-rose .letter-paper{background:#fff7f8;border:1px solid #f0dce1}
 .design-rose .letter-mark{color:#c27f94}
 .design-scrap .letter-paper{background-color:#fff9ed;background-image:radial-gradient(#dfcfb6 0.65px,transparent .65px);background-size:17px 17px;border:8px solid #f0e6d5;outline:1px solid #e4d4bd;outline-offset:-13px}
@@ -158,7 +130,7 @@ button{font:inherit}
 .design-holiday .letter-mark,.design-holiday .letter-ending strong{color:#a28a5d}
 .design-holiday .letter-rule:before,.design-holiday .letter-rule:after{background:#d9c9a7}
 
-/* Fotos dentro de las cartas: siempre completas */
+/* Fotos completas */
 .photo-area{margin:25px auto 5px;max-width:340px}
 .photo-area[hidden]{display:none}
 .photo-polaroid{width:min(260px,90%);margin:0 auto;padding:10px 10px 31px;background:#fff;box-shadow:0 5px 18px #6b4c4c22;transform:rotate(-2deg)}
