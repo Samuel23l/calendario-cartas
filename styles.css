@@ -1,10 +1,45 @@
 *{box-sizing:border-box}
 :root{--ink:#59484c;--muted:#9a858a;--rose:#c18496;--paper:#fffaf7;--line:#ead9dc}
 html{scroll-behavior:smooth}
-body{margin:0;background:#f8eef0;color:var(--ink);font-family:"DM Sans",sans-serif}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:"DM Sans",sans-serif;
+  background:#f8eef0;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+/* Capa de fondo estable (evita saltos y reacomodos en móvil) */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:url("assets/fondo-collage.png") center top / cover no-repeat;
+  pointer-events:none;
+}
+/* Velo suave para que las tarjetas y textos se lean bien */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:rgba(248,238,240,0.32);
+  pointer-events:none;
+}
 button{font:inherit}
 .page-shell{width:min(920px,92%);margin:auto;padding:56px 0 32px}
-.hero{text-align:center;margin-bottom:58px}
+.hero{
+  text-align:center;
+  margin:0 auto 40px;
+  background:rgba(255,250,248,0.78);
+  backdrop-filter:blur(4px);
+  border:1px solid rgba(234,216,221,0.85);
+  border-radius:18px;
+  padding:28px 20px;
+  max-width:680px;
+}
 .kicker,.section-kicker{font-size:9px;letter-spacing:3px;color:#b17f8d;font-weight:600}
 .hero h1{font:400 clamp(58px,10vw,88px)/1.1 "Parisienne",cursive;color:#a66d7e;margin:12px 0 5px}
 .hero h1 span{font:400 28px "Playfair Display",serif;margin-left:8px}
@@ -13,7 +48,15 @@ button{font:inherit}
 .date-caption span{width:25px;height:1px;background:#d8b5bf}
 .daily-counter{margin:16px auto 0;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;padding:8px 16px;border-radius:999px;background:rgba(255,252,250,0.72);border:1px solid rgba(189,130,147,0.35);font-size:12px;color:#59464b}
 .daily-counter strong{font-weight:600;color:#7d4d5c}
-.calendar-section{max-width:790px;margin:auto}
+.calendar-section{
+  max-width:790px;
+  margin:auto;
+  background:rgba(255,250,248,0.82);
+  backdrop-filter:blur(4px);
+  border:1px solid rgba(234,216,221,0.9);
+  border-radius:18px;
+  padding:28px 24px 32px;
+}
 .section-heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:23px}
 .section-heading h2{font:400 27px "Playfair Display",serif;margin:5px 0 0}
 .section-kicker{font-size:8px;margin:0}
@@ -80,7 +123,7 @@ button{font:inherit}
 .letter-window.is-clean-image .paper-topline,.letter-window.is-clean-image .letter-mark,.letter-window.is-clean-image .letter-eyebrow,.letter-window.is-clean-image h2,.letter-window.is-clean-image .letter-rule,.letter-window.is-clean-image .letter-ending{display:none}
 .letter-window.is-clean-image .photo-area.is-full{margin:22px auto 18px}
 
-/* Composiciones distintas: cambian estructura, papel y pequeños detalles */
+/* Composiciones distintas */
 .design-rose .letter-paper{background:#fff7f8;border:1px solid #f0dce1}
 .design-rose .letter-mark{color:#c27f94}
 .design-scrap .letter-paper{background-color:#fff9ed;background-image:radial-gradient(#dfcfb6 0.65px,transparent .65px);background-size:17px 17px;border:8px solid #f0e6d5;outline:1px solid #e4d4bd;outline-offset:-13px}
@@ -101,76 +144,29 @@ button{font:inherit}
 .design-holiday .letter-mark,.design-holiday .letter-ending strong{color:#a28a5d}
 .design-holiday .letter-rule:before,.design-holiday .letter-rule:after{background:#d9c9a7}
 
-/* Fotos originales dentro de composiciones tipo polaroid / álbum */
+/* Fotos dentro de las cartas: siempre completas */
 .photo-area{margin:25px auto 5px;max-width:340px}
 .photo-area[hidden]{display:none}
 .photo-polaroid{width:min(260px,90%);margin:0 auto;padding:10px 10px 31px;background:#fff;box-shadow:0 5px 18px #6b4c4c22;transform:rotate(-2deg)}
-.photo-polaroid img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;background:#f3ece8}
+.photo-polaroid img{display:block;max-width:100%;width:100%;height:auto;object-fit:contain;background:#f3ece8}
 .photo-polaroid figcaption{text-align:center;margin-top:9px;font:italic 17px "Parisienne",cursive;color:#8e7078}
 .photo-note{font:italic 12px "Playfair Display",serif;color:#9b7f85;text-align:center;margin:13px 0 0}
 .photo-album{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
 .photo-album figure{margin:0;padding:7px 7px 22px;background:#fff;box-shadow:0 3px 13px #6b4c4c1c}
 .photo-album figure:first-child{transform:rotate(-2deg)}
 .photo-album figure:last-child{transform:rotate(2deg);margin-top:22px}
-.photo-album img{display:block;width:100%;height:auto;max-height:270px;object-fit:contain;background:#f3ece8}
+.photo-album img{display:block;max-width:100%;width:100%;height:auto;object-fit:contain;background:#f3ece8}
 .photo-album figcaption{text-align:center;font:italic 14px "Parisienne",cursive;color:#927780;margin-top:7px}
 .photo-wide{width:100%;margin:0;padding:8px 8px 25px;background:#fff;box-shadow:0 4px 15px #6b4c4c20;transform:rotate(.6deg)}
-.photo-wide img{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;background:#f3ece8}
+.photo-wide img{display:block;max-width:100%;width:100%;height:auto;object-fit:contain;background:#f3ece8}
 .photo-wide figcaption{text-align:center;font:italic 16px "Parisienne",cursive;color:#927780;margin-top:8px}
 
-/* Fondo collage en toda la página */
-body{
-  margin:0;
-  color:var(--ink);
-  font-family:"DM Sans",sans-serif;
-  background:url("assets/fondo-collage.png") center / cover fixed no-repeat;
-  min-height:100vh;
-}
-
-.hero{
-  background:rgba(255,250,248,0.72);
-  backdrop-filter:blur(4px);
-  border:1px solid rgba(234,216,221,0.85);
-  border-radius:18px;
-  padding:28px 20px;
-  max-width:680px;
-  margin:0 auto 40px;
-}
-.calendar-section{
-  background:rgba(255,250,248,0.78);
-  backdrop-filter:blur(4px);
-  border:1px solid rgba(234,216,221,0.9);
-  border-radius:18px;
-  padding:28px 24px 32px;
-}
 /* Imagen de carta completa (como la del 19) */
-.photo-full{
-  width:100%;
-  margin:0 auto;
-  padding:0;
-  background:transparent;
-  box-shadow:none;
-}
-.photo-full img{
-  display:block;
-  width:100%;
-  height:auto;
-  object-fit:contain;
-  border-radius:10px;
-  box-shadow:0 8px 24px rgba(59,41,46,0.16);
-}
-.photo-area.is-full{
-  max-width:100%;
-  margin:14px auto 6px;
-}
+.photo-full{width:100%;margin:0 auto;padding:0;background:transparent;box-shadow:none}
+.photo-full img{display:block;max-width:100%;width:100%;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 8px 24px rgba(59,41,46,0.16)}
+.photo-area.is-full{max-width:100%;margin:14px auto 6px}
 
 @media(max-width:650px){
-  body{
-    background-attachment:scroll;
-    background-size:contain;
-    background-position:top center;
-    background-repeat:repeat;
-  }
   .page-shell{padding-top:42px}
   .calendar-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .day-card{min-height:124px}
@@ -178,5 +174,7 @@ body{
   .section-note{margin-top:-7px}
   .letter-window{max-height:94vh}
   .letter-paper{padding:42px 22px 30px}
+  .photo-album{grid-template-columns:1fr}
+  .photo-album figure:last-child{margin-top:0}
 }
 @media(max-width:370px){.calendar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
