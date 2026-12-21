@@ -17,8 +17,8 @@
 
   // Títulos de canciones (pon los tuyos aquí)
   const TITULOS_CANCIONES = {
-    "20-dic": "una canción que suena en mi cabeza cuando me miras",
-    "21-dic": "",
+    "20-dic": "Reflections — The Neighbourhood",
+    "21-dic": "Hasta la Raiz — Natalia Lafourcade",
     "22-dic": "",
     "23-dic": "",
     "24-dic": "",
@@ -132,6 +132,15 @@
     if (e.key === "Escape") cerrarModal();
   });
 
+  const precargarSiguiente = (index) => {
+    const siguiente = DIAS[index + 1];
+    if (!siguiente) return;
+    const nextCustom = NOMBRES_ESPECIALES[siguiente.id] || {};
+    const preload = new Image();
+    preload.decoding = "async";
+    preload.src = `${CARPETA}/${nextCustom.carta || `carta-${siguiente.dia}.jpg`}`;
+  };
+
   const abrirDia = (item, index) => {
     const vistas = leerVistas();
     vistas.add(item.id);
@@ -160,7 +169,6 @@
       (TITULOS_CANCIONES[item.id] || "").trim() ||
       "una canción que suena en mi cabeza cuando me miras";
 
-    // Carta JPG limpia (carga directa)
     if (photoArea) {
       photoArea.hidden = false;
       photoArea.classList.add("is-full");
@@ -172,6 +180,7 @@
       img.src = urlCarta;
       img.alt = `Carta ${item.etiqueta}`;
       img.decoding = "async";
+      img.fetchPriority = "high";
       img.onerror = () => {
         photoArea.innerHTML = `<p style="text-align:center;color:#9a858a;padding:24px 12px;">No se encontró <strong>${urlCarta}</strong> en ${CARPETA}/.</p>`;
       };
@@ -179,7 +188,8 @@
       photoArea.appendChild(fig);
     }
 
-    // Canción + portada (sin usar la carta como portada)
+    precargarSiguiente(index);
+
     if (songLabelText) songLabelText.textContent = tituloCancion;
     if (songPlayer) {
       const songArea = songPlayer.closest(".song-area");
@@ -212,7 +222,6 @@
     }
   };
 
-  // Render de las 13 tarjetas
   const vistasIniciales = leerVistas();
   grid.innerHTML = "";
 
