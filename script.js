@@ -1,17 +1,15 @@
 (() => {
   // === CONFIGURACIÓN ===
-  const DIAS = Array.from({ length: 31 }, (_, i) => i + 1); // Días 1 al 31
+  const DIAS = Array.from({ length: 20 }, (_, i) => 20 - i); // 20 al 1
   const CARPETA = "assets";
-  const STORAGE_KEY = "calendario_cartas_vistas_v4";
+  const STORAGE_KEY = "calendario_cartas_20_1_vistas";
 
-  // Opcional: si quieres que alguna canción muestre un nombre específico
   const TITULOS_CANCIONES = {
-    21: "Nuestra canción del 21",
-    25: "Especial de Navidad",
-    31: "Última canción del año"
+    20: "Canción del día 20",
+    19: "Canción del día 19"
   };
 
-  // === NO HACE FALTA TOCAR NADA DE AQUÍ PARA ABAJO ===
+  // === VISTOS POR DISPOSITIVO ===
   const leerVistas = () => {
     try {
       return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").map(String));
@@ -39,12 +37,12 @@
     }
   };
 
-  // Contenedor del calendario
   const grid = document.querySelector(".calendar-grid");
   if (!grid) return;
 
-  // Asegura que exista el modal para abrir las cartas
+  // Usa tu modal existente si ya está; si no, crea uno básico
   let overlay = document.querySelector(".overlay");
+  const creadoPorScript = !overlay;
   if (!overlay) {
     overlay = document.createElement("div");
     overlay.className = "overlay";
@@ -53,10 +51,10 @@
       <div class="letter-window is-clean-image">
         <button class="close-letter" aria-label="Cerrar">×</button>
         <div class="letter-paper">
-          <div class="photo-area is-full" id="auto-carta-area"></div>
-          <div class="song-area" id="auto-song-area" style="display:none">
+          <div class="photo-area is-full" data-carta-area></div>
+          <div class="song-area" data-song-area style="display:none">
             <div class="song-label"><span>♫</span><span>Canción del día</span></div>
-            <div class="song-player" id="auto-song-player"></div>
+            <div class="song-player" data-song-player></div>
           </div>
         </div>
       </div>
@@ -64,32 +62,52 @@
     document.body.appendChild(overlay);
   }
 
+  const pausarAudio = () => {
+    overlay.querySelectorAll("audio").forEach((a) => a.pause());
+  };
+
   const cerrarModal = () => {
+    pausarAudio();
     overlay.classList.remove("is-visible");
-    const audio = overlay.querySelector("audio");
-    if (audio) audio.pause();
+    overlay.classList.remove("is-open");
   };
 
   overlay.querySelector(".overlay-scrim")?.addEventListener("click", cerrarModal);
   overlay.querySelector(".close-letter")?.addEventListener("click", cerrarModal);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && overlay.classList.contains("is-visible")) cerrarModal();
+    if (e.key === "Escape") cerrarModal();
   });
 
-  // Busca automáticamente primero .jpg (más ligero en celular), luego .png y .jpeg
+  // Busca imagen por número (prioriza JPG para móvil)
   const encontrarImagen = (baseNombre) =>
     new Promise((resolve) => {
-      const probar = (ext, siguiente) => {
+      const exts = ["jpg", "jpeg", "png", "webp"];
+      let idx = 0;
+      const probar = () => {
+        if (idx >= exts.length) return resolve(null);
+        const ext = exts[idx++];
         const img = new Image();
-        const url = `${CARPETA}/${baseNombre}.${ext}`;
-        img.onload = () => resolve(url);
-        img.onerror = () => (siguiente ? siguiente() : resolve(null));
-        img.src = url;
+        img.onload = () => resolve(`${CARPETA}/${baseNombre}.${ext}`);
+        img.onerror = probar;
+        img.src = `${CARPETA}/${baseNombre}.${ext}`;
       };
-      probar("jpg", () => probar("png", () => probar("jpeg", () => probar("webp", null))));
+      probar();
     });
 
-  // Abrir carta del día elegido
+  // Verifica si existe el MP3 sin romper si falta
+  const existeAudio = (url) =>
+    new Promise((resolve) => {
+      const audio = new Audio();
+      const limpiar = (ok) => {
+        audio.removeAttribute("src");
+        resolve(ok);
+      };
+      audio.preload = "metadata";
+      audio.onloadedmetadata = () => limpiar(true);
+      audio.onerror = () => limpiar(false);
+      audio.src = url;
+    });
+
   const abrirDia = async (dia) => {
     const vistas = leerVistas();
     vistas.add(String(dia));
@@ -99,43 +117,37 @@
     if (card) card.classList.add("is-opened");
     actualizarProgreso();
 
-    let cartaArea = document.getElementById("auto-carta-area") || overlay.querySelector(".photo-area");
-    let songArea = document.getElementById("auto-song-area") || overlay.querySelector(".song-area");
-    let songPlayer = document.getElementById("auto-song-player") || overlay.querySelector(".song-player");
+    pausarAudio();
+
+    const cartaArea =
+      overlay.querySelector("[data-carta-area]") || overlay.querySelector(".photo-area");
+    const songArea =
+      overlay.querySelector("[data-song-area]") || overlay.querySelector(".song-area");
+    const songPlayer =
+      overlay.querySelector("[data-song-player]") || overlay.querySelector(".song-player");
 
     overlay.classList.add("is-visible");
-    cartaArea.hidden = false;
-    cartaArea.innerHTML = `<p style="text-align:center;color:#9a858a;padding:40px 0;">Cargando carta del ${dia}...</p>`;
-    songArea.style.display = "none";
-    songPlayer.innerHTML = "";
+    if (!creadoPorScript) overlay.classList.add("is-open");
 
-    // 1. Buscar la carta (ej. assets/carta-27.jpg)
+    if (cartaArea) {
+      cartaArea.innerHTML = `<p style="text-align:center;color:#9a858a;padding:32px 0;">Cargando día ${dia}...</p>`;
+    }
+    if (songArea) songArea.style.display = "none";
+    if (songPlayer) songPlayer.innerHTML = "";
+
     const urlCarta = await encontrarImagen(`carta-${dia}`);
-    if (urlCarta) {
-      cartaArea.innerHTML = `
-        <figure class="photo-full">
-          <img src="${urlCarta}" alt="Carta del ${dia} de diciembre" loading="eager">
-        </figure>
-      `;
-    } else {
-      cartaArea.innerHTML = `
-        <p style="text-align:center;color:#9a858a;padding:40px 12px;">
-          Aún no has subido <strong>assets/carta-${dia}.jpg</strong>.
-        </p>
-      `;
+    if (cartaArea) {
+      cartaArea.innerHTML = urlCarta
+        ? `<figure class="photo-full"><img src="${urlCarta}" alt="Carta del día ${dia}" loading="eager"></figure>`
+        : `<p style="text-align:center;color:#9a858a;padding:32px 12px;">Falta <strong>assets/carta-${dia}.jpg</strong></p>`;
     }
 
-    // 2. Buscar la canción (ej. assets/cancion-29.mp3) y portada (assets/portada-29.jpg)
     const urlAudio = `${CARPETA}/cancion-${dia}.mp3`;
-    const urlPortada = (await encontrarImagen(`portada-${dia}`)) || urlCarta || "";
-    const titulo = TITULOS_CANCIONES[dia] || `Canción del día ${dia}`;
-
-    const audioTest = new Audio();
-    audioTest.src = urlAudio;
-    audioTest.addEventListener(
-      "canplay",
-      () => {
-        songArea.style.display = "block";
+    if (await existeAudio(urlAudio)) {
+      const urlPortada = (await encontrarImagen(`portada-${dia}`)) || urlCarta || "";
+      const titulo = TITULOS_CANCIONES[dia] || `Canción del día ${dia}`;
+      if (songArea && songPlayer) {
+        songArea.style.display = "";
         songPlayer.innerHTML = `
           <div class="song-card">
             ${urlPortada ? `<img class="song-cover" src="${urlPortada}" alt="Portada">` : ""}
@@ -145,13 +157,11 @@
             </div>
           </div>
         `;
-      },
-      { once: true }
-    );
-    audioTest.load();
+      }
+    }
   };
 
-  // Pintar las 31 tarjetas del calendario
+  // Renderiza tarjetas 20 -> 1
   const vistasIniciales = leerVistas();
   grid.innerHTML = "";
 
@@ -159,17 +169,13 @@
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "day-card";
-    if (dia === 25) btn.classList.add("is-christmas");
-    if (dia === 31) btn.classList.add("is-newyear");
     if (vistasIniciales.has(String(dia))) btn.classList.add("is-opened");
     btn.dataset.day = String(dia);
-
     btn.innerHTML = `
       <span class="day-date">${dia} DIC</span>
       <span class="envelope"><span>♡</span></span>
       <span class="day-caption">Día ${dia}</span>
     `;
-
     btn.addEventListener("click", () => abrirDia(dia));
     grid.appendChild(btn);
   });
