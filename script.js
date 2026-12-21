@@ -15,10 +15,27 @@
     { id: "1-ene",  dia: 1,  etiqueta: "1 ene",  titulo: "Una carta para ti" }
   ];
 
-  // Títulos de canciones (pon los tuyos aquí)
+  // Títulos de canciones (dentro de la tarjeta del reproductor)
   const TITULOS_CANCIONES = {
     "20-dic": "Reflections — The Neighbourhood",
     "21-dic": "Hasta la Raiz — Natalia Lafourcade",
+    "22-dic": "",
+    "23-dic": "",
+    "24-dic": "",
+    "25-dic": "",
+    "26-dic": "",
+    "27-dic": "",
+    "28-dic": "",
+    "29-dic": "",
+    "30-dic": "",
+    "31-dic": "",
+    "1-ene":  ""
+  };
+
+  // Frases junto a la nota ♫ (independientes del título de la canción)
+  const FRASES_CANCIONES = {
+    "20-dic": "una canción que suena en mi cabeza cuando me miras✦",
+    "21-dic": "",
     "22-dic": "",
     "23-dic": "",
     "24-dic": "",
@@ -167,6 +184,9 @@
     const urlPortada = `${CARPETA}/${custom.portada || `portada-${item.dia}.jpg`}`;
     const tituloCancion =
       (TITULOS_CANCIONES[item.id] || "").trim() ||
+      `Canción · ${item.etiqueta}`;
+    const fraseCancion =
+      (FRASES_CANCIONES[item.id] || "").trim() ||
       "una canción que suena en mi cabeza cuando me miras";
 
     if (photoArea) {
@@ -190,7 +210,7 @@
 
     precargarSiguiente(index);
 
-    if (songLabelText) songLabelText.textContent = tituloCancion;
+    if (songLabelText) songLabelText.textContent = fraseCancion;
     if (songPlayer) {
       const songArea = songPlayer.closest(".song-area");
       if (songArea) songArea.style.display = "block";
