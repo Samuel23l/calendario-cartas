@@ -36,7 +36,7 @@
   // === 3. NOMBRES ESPECIALES EN assets/ (OPCIONAL) ===
   const NOMBRES_ESPECIALES = {
     // Ejemplo si el 20 usa archivos con otro nombre:
-    // "20-dic": { carta: "carta-19.jpg", cancion: "cancion19.mp3", portada: "portada-19.jpg" }
+    "20-dic": { carta: "carta-19.jpg", cancion: "cancion19.mp3", portada: "portada-19.jpg" }
   };
 
   const CARPETA = "assets";
