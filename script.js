@@ -1,24 +1,23 @@
 (() => {
-  // === 1. TUS 13 CARTAS (20 DIC -> 1 ENE) ===
   const DIAS = [
-    { id: "20-dic", dia: 20, etiqueta: "20 DIC", titulo: "Día 20" },
-    { id: "21-dic", dia: 21, etiqueta: "21 DIC", titulo: "Día 21" },
-    { id: "22-dic", dia: 22, etiqueta: "22 DIC", titulo: "Día 22" },
-    { id: "23-dic", dia: 23, etiqueta: "23 DIC", titulo: "Día 23" },
-    { id: "24-dic", dia: 24, etiqueta: "24 DIC", titulo: "Día 24" },
-    { id: "25-dic", dia: 25, etiqueta: "25 DIC", titulo: "Día 25" },
-    { id: "26-dic", dia: 26, etiqueta: "26 DIC", titulo: "Día 26" },
-    { id: "27-dic", dia: 27, etiqueta: "27 DIC", titulo: "Día 27" },
-    { id: "28-dic", dia: 28, etiqueta: "28 DIC", titulo: "Día 28" },
-    { id: "29-dic", dia: 29, etiqueta: "29 DIC", titulo: "Día 29" },
-    { id: "30-dic", dia: 30, etiqueta: "30 DIC", titulo: "Día 30" },
-    { id: "31-dic", dia: 31, etiqueta: "31 DIC", titulo: "Día 31" },
-    { id: "1-ene",  dia: 1,  etiqueta: "1 ENE",  titulo: "Día 1" }
+    { id: "20-dic", dia: 20, etiqueta: "20 dic", titulo: "Una carta para ti" },
+    { id: "21-dic", dia: 21, etiqueta: "21 dic", titulo: "Una carta para ti" },
+    { id: "22-dic", dia: 22, etiqueta: "22 dic", titulo: "Una carta para ti" },
+    { id: "23-dic", dia: 23, etiqueta: "23 dic", titulo: "Una carta para ti" },
+    { id: "24-dic", dia: 24, etiqueta: "24 dic", titulo: "Una carta para ti" },
+    { id: "25-dic", dia: 25, etiqueta: "25 dic", titulo: "Un día especial" },
+    { id: "26-dic", dia: 26, etiqueta: "26 dic", titulo: "Una carta para ti" },
+    { id: "27-dic", dia: 27, etiqueta: "27 dic", titulo: "Una carta para ti" },
+    { id: "28-dic", dia: 28, etiqueta: "28 dic", titulo: "Una carta para ti" },
+    { id: "29-dic", dia: 29, etiqueta: "29 dic", titulo: "Una carta para ti" },
+    { id: "30-dic", dia: 30, etiqueta: "30 dic", titulo: "Una carta para ti" },
+    { id: "31-dic", dia: 31, etiqueta: "31 dic", titulo: "Una carta para ti" },
+    { id: "1-ene",  dia: 1,  etiqueta: "1 ene",  titulo: "Una carta para ti" }
   ];
 
-  // === 2. TÍTULOS DE CANCIONES (PON LOS TUYOS AQUÍ) ===
+  // Pon aquí los títulos personalizados de cada canción
   const TITULOS_CANCIONES = {
-    "20-dic": "",
+    "20-dic": "una canción que suena en mi cabeza cuando me miras",
     "21-dic": "",
     "22-dic": "",
     "23-dic": "",
@@ -33,7 +32,7 @@
     "1-ene":  ""
   };
 
-  // === 3. NOMBRES ESPECIALES EN assets/ ===
+  // Excepción del día 20 -> 19
   const NOMBRES_ESPECIALES = {
     "20-dic": {
       carta: "carta-19.jpg",
@@ -43,15 +42,12 @@
   };
 
   const CARPETA = "assets";
-  const TOTAL_CARTAS = DIAS.length;
-  const STORAGE_KEY = "calendario_13_cartas_vistas";
+  const TOTAL = DIAS.length;
+  const STORAGE_KEY = "calendario_alli_13_vistas";
 
-  // === VISTOS POR DISPOSITIVO ===
   const leerVistas = () => {
     try {
-      return new Set(
-        JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").map(String)
-      );
+      return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").map(String));
     } catch {
       return new Set();
     }
@@ -63,62 +59,56 @@
     } catch {}
   };
 
-  // === CONTADOR, BARRA Y FECHA ===
-  const actualizarContador = (fechaTexto = null) => {
+  const formatearFechaHoy = () => {
+    const hoy = new Date();
+    return hoy.toLocaleDateString("es-MX", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+  };
+
+  const diasFaltantesAl1Enero = () => {
+    const hoy = new Date();
+    const inicioHoy = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+    const destino = new Date(
+      hoy.getMonth() === 11 ? hoy.getFullYear() + 1 : hoy.getFullYear(),
+      0,
+      1
+    );
+    const diff = Math.ceil((destino - inicioHoy) / (1000 * 60 * 60 * 24));
+    return Math.max(0, diff);
+  };
+
+  const actualizarBarraEstado = (indiceActual = null) => {
     const vistas = leerVistas();
-    const abiertas = Math.min(vistas.size, TOTAL_CARTAS);
-    const faltan = Math.max(0, TOTAL_CARTAS - abiertas);
-    const porcentaje = Math.round((abiertas / TOTAL_CARTAS) * 100);
+    const abiertas = Math.min(vistas.size, TOTAL);
+    const cartaNum = indiceActual !== null ? indiceActual + 1 : Math.max(1, abiertas || 1);
+    const diasRestantes = diasFaltantesAl1Enero();
+
+    const pill = document.querySelector(
+      "[data-status-pill], .status-pill, .date-pill, .meta-pill"
+    );
+    if (pill) {
+      pill.textContent = `Hoy: ${formatearFechaHoy()} · Carta ${cartaNum} de ${TOTAL} · Faltan ${diasRestantes} ${diasRestantes === 1 ? "día" : "días"} al 1 de enero`;
+    }
 
     const fill = document.querySelector(".progress-fill");
-    if (fill) fill.style.width = `${porcentaje}%`;
+    if (fill) fill.style.width = `${Math.round((abiertas / TOTAL) * 100)}%`;
 
     const copy = document.querySelector(".progress-copy");
     if (copy) {
       const spans = copy.querySelectorAll("span");
       if (spans.length >= 2) {
-        spans[0].textContent =
-          faltan === 0
-            ? "¡Listo! Viste todas las cartas"
-            : `Faltan ${faltan} ${faltan === 1 ? "carta" : "cartas"}`;
-        spans[spans.length - 1].textContent = `${abiertas} / ${TOTAL_CARTAS}`;
-      } else {
-        copy.textContent =
-          faltan === 0
-            ? `Completado (${abiertas}/${TOTAL_CARTAS})`
-            : `Faltan ${faltan} de ${TOTAL_CARTAS}`;
+        spans[0].textContent = `Vistas: ${abiertas} de ${TOTAL}`;
+        spans[spans.length - 1].textContent = `${abiertas} / ${TOTAL}`;
       }
     }
-
-    const faltanEl = document.querySelector(
-      "[data-faltan], .remaining-count, .faltan-count, .contador-faltan"
-    );
-    if (faltanEl) {
-      faltanEl.textContent =
-        faltan === 0 ? "0 faltan" : `${faltan} ${faltan === 1 ? "falta" : "faltan"}`;
-    }
-
-    const vistasEl = document.querySelector(
-      "[data-vistas], .viewed-count, .contador-vistas"
-    );
-    if (vistasEl) {
-      vistasEl.textContent = `${abiertas} / ${TOTAL_CARTAS}`;
-    }
-
-    const fechaEl = document.querySelector(
-      "[data-fecha-actual], .current-date, .header-date, .date-label"
-    );
-    if (fechaEl) {
-      fechaEl.textContent = fechaTexto || "20 DIC → 1 ENE";
-    }
   };
-
-  window.actualizarContadorCalendario = actualizarContador;
 
   const grid = document.querySelector(".calendar-grid");
   if (!grid) return;
 
-  // === MODAL ===
   let overlay = document.querySelector(".overlay");
   const creadoPorScript = !overlay;
   if (!overlay) {
@@ -131,7 +121,7 @@
         <div class="letter-paper">
           <div class="photo-area is-full" data-carta-area></div>
           <div class="song-area" data-song-area style="display:none">
-            <div class="song-label"><span>♫</span><span>Canción del día</span></div>
+            <div class="song-label"><span>♫</span><span data-song-title></span></div>
             <div class="song-player" data-song-player></div>
           </div>
         </div>
@@ -140,7 +130,7 @@
     document.body.appendChild(overlay);
   }
 
-  const pausarAudios = () => {
+  const detenerAudio = () => {
     overlay.querySelectorAll("audio").forEach((a) => {
       a.pause();
       a.removeAttribute("src");
@@ -149,9 +139,9 @@
   };
 
   const cerrarModal = () => {
-    pausarAudios();
+    detenerAudio();
     overlay.classList.remove("is-visible", "is-open");
-    actualizarContador(null);
+    actualizarBarraEstado(null);
   };
 
   overlay.querySelector(".overlay-scrim")?.addEventListener("click", cerrarModal);
@@ -160,24 +150,25 @@
     if (e.key === "Escape") cerrarModal();
   });
 
-  // === ABRIR DÍA (CARGA DIRECTA) ===
-  const abrirDia = (item) => {
+  const abrirDia = (item, index) => {
     const vistas = leerVistas();
     vistas.add(item.id);
     guardarVistas(vistas);
 
     const card = grid.querySelector(`[data-day="${item.id}"]`);
-    if (card) card.classList.add("is-opened");
-    actualizarContador(item.etiqueta);
+    if (card) {
+      card.classList.add("is-opened");
+      const cap = card.querySelector(".day-caption");
+      if (cap) cap.textContent = "Ya lo abriste · Visto";
+    }
 
-    pausarAudios();
+    actualizarBarraEstado(index);
+    detenerAudio();
 
-    const cartaArea =
-      overlay.querySelector("[data-carta-area]") || overlay.querySelector(".photo-area");
-    const songArea =
-      overlay.querySelector("[data-song-area]") || overlay.querySelector(".song-area");
-    const songPlayer =
-      overlay.querySelector("[data-song-player]") || overlay.querySelector(".song-player");
+    const cartaArea = overlay.querySelector("[data-carta-area]") || overlay.querySelector(".photo-area");
+    const songArea = overlay.querySelector("[data-song-area]") || overlay.querySelector(".song-area");
+    const songTitleEl = overlay.querySelector("[data-song-title]");
+    const songPlayer = overlay.querySelector("[data-song-player]") || overlay.querySelector(".song-player");
 
     overlay.classList.add("is-visible");
     if (!creadoPorScript) overlay.classList.add("is-open");
@@ -186,7 +177,9 @@
     const urlCarta = `${CARPETA}/${custom.carta || `carta-${item.dia}.jpg`}`;
     const urlAudio = `${CARPETA}/${custom.cancion || `cancion-${item.dia}.mp3`}`;
     const urlPortada = `${CARPETA}/${custom.portada || `portada-${item.dia}.jpg`}`;
-    const titulo = (TITULOS_CANCIONES[item.id] || "").trim() || `Canción ${item.etiqueta}`;
+    const tituloCancion =
+      (TITULOS_CANCIONES[item.id] || "").trim() ||
+      `una canción para el ${item.etiqueta}`;
 
     if (cartaArea) {
       cartaArea.innerHTML = "";
@@ -197,38 +190,27 @@
       img.alt = `Carta ${item.etiqueta}`;
       img.decoding = "async";
       img.onerror = () => {
-        cartaArea.innerHTML = `<p style="text-align:center;color:#9a858a;padding:32px 12px;">Aún no has subido <strong>${urlCarta}</strong>.</p>`;
+        cartaArea.innerHTML = `<p style="text-align:center;color:#9a858a;padding:28px 12px;">Aún no está <strong>${urlCarta}</strong> en ${CARPETA}/.</p>`;
       };
       fig.appendChild(img);
       cartaArea.appendChild(fig);
     }
 
     if (songArea && songPlayer) {
+      if (songTitleEl) songTitleEl.textContent = tituloCancion;
       songArea.style.display = "block";
       songPlayer.innerHTML = `
         <div class="song-card">
           <img class="song-cover" src="${urlPortada}" alt="Portada">
           <div class="song-meta">
-            <div class="song-title">${titulo}</div>
-            <audio controls preload="none" src="${urlAudio}"></audio>
+            <audio controls preload="metadata" src="${urlAudio}"></audio>
           </div>
         </div>
       `;
 
       const coverEl = songPlayer.querySelector(".song-cover");
       if (coverEl) {
-        coverEl.addEventListener(
-          "error",
-          () => {
-            // Solo el 20-dic usa carta-19.jpg como respaldo de portada; los demás días ocultan la miniatura si falta portada-XX.jpg
-            if (item.id === "20-dic" && coverEl.dataset.fallbackDone !== "1") {
-              coverEl.dataset.fallbackDone = "1";
-              coverEl.src = urlCarta;
-              return;
-            }
-            coverEl.remove();
-          }
-        );
+        coverEl.addEventListener("error", () => coverEl.remove(), { once: true });
       }
 
       const audioEl = songPlayer.querySelector("audio");
@@ -243,32 +225,28 @@
     }
   };
 
-  // === RENDERIZAR TARJETAS ===
   const vistasIniciales = leerVistas();
   grid.innerHTML = "";
 
-  DIAS.forEach((item) => {
+  DIAS.forEach((item, index) => {
+    const vista = vistasIniciales.has(item.id);
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "day-card";
     if (item.id === "25-dic") btn.classList.add("is-christmas");
     if (item.id === "31-dic" || item.id === "1-ene") btn.classList.add("is-newyear");
-    if (vistasIniciales.has(item.id)) btn.classList.add("is-opened");
+    if (vista) btn.classList.add("is-opened");
     btn.dataset.day = item.id;
 
     btn.innerHTML = `
       <span class="day-date">${item.etiqueta}</span>
       <span class="envelope"><span>♡</span></span>
-      <span class="day-caption">${item.titulo}</span>
+      <span class="day-caption">${vista ? "Ya lo abriste · Visto" : item.titulo}</span>
     `;
 
-    btn.addEventListener("click", () => abrirDia(item));
+    btn.addEventListener("click", () => abrirDia(item, index));
     grid.appendChild(btn);
   });
 
-  window.addEventListener("storage", (e) => {
-    if (e.key === STORAGE_KEY) actualizarContador();
-  });
-
-  actualizarContador(null);
+  actualizarBarraEstado(null);
 })();
