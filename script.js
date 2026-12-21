@@ -33,10 +33,13 @@
     "1-ene":  ""
   };
 
-  // === 3. NOMBRES ESPECIALES EN assets/ (OPCIONAL) ===
+  // === 3. NOMBRES ESPECIALES EN assets/ ===
   const NOMBRES_ESPECIALES = {
-    // Ejemplo si el 20 usa archivos con otro nombre:
-    "20-dic": { carta: "carta-19.jpg", cancion: "cancion19.mp3", portada: "portada-19.jpg" }
+    "20-dic": {
+      carta: "carta-19.jpg",
+      cancion: "cancion-19.mp3",
+      portada: "portada-19.jpg"
+    }
   };
 
   const CARPETA = "assets";
@@ -204,13 +207,30 @@
       songArea.style.display = "block";
       songPlayer.innerHTML = `
         <div class="song-card">
-          <img class="song-cover" src="${urlPortada}" alt="Portada" onerror="this.src='${urlCarta}';this.onerror=null;">
+          <img class="song-cover" src="${urlPortada}" alt="Portada">
           <div class="song-meta">
             <div class="song-title">${titulo}</div>
             <audio controls preload="none" src="${urlAudio}"></audio>
           </div>
         </div>
       `;
+
+      const coverEl = songPlayer.querySelector(".song-cover");
+      if (coverEl) {
+        coverEl.addEventListener(
+          "error",
+          () => {
+            // Solo el 20-dic usa carta-19.jpg como respaldo de portada; los demás días ocultan la miniatura si falta portada-XX.jpg
+            if (item.id === "20-dic" && coverEl.dataset.fallbackDone !== "1") {
+              coverEl.dataset.fallbackDone = "1";
+              coverEl.src = urlCarta;
+              return;
+            }
+            coverEl.remove();
+          }
+        );
+      }
+
       const audioEl = songPlayer.querySelector("audio");
       audioEl.addEventListener(
         "error",
