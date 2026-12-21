@@ -1,4 +1,5 @@
 (() => {
+  // === 1. TUS 13 CARTAS (20 DIC -> 1 ENE) ===
   const DIAS = [
     { id: "20-dic", dia: 20, etiqueta: "20 DIC", titulo: "Día 20" },
     { id: "21-dic", dia: 21, etiqueta: "21 DIC", titulo: "Día 21" },
@@ -15,7 +16,7 @@
     { id: "1-ene",  dia: 1,  etiqueta: "1 ENE",  titulo: "Día 1" }
   ];
 
-  // Pon aquí los títulos exactos de tus canciones
+  // === 2. TÍTULOS DE CANCIONES (PON LOS TUYOS AQUÍ) ===
   const TITULOS_CANCIONES = {
     "20-dic": "",
     "21-dic": "",
@@ -32,15 +33,16 @@
     "1-ene":  ""
   };
 
-  // Si un día tiene un nombre de archivo distinto en assets/, anótalo aquí (opcional)
-  const ARCHIVOS_MANUALES = {
-    // "20-dic": { carta: "carta-20.jpg", cancion: "cancion-20.mp3", portada: "portada-20.jpg" }
+  // === 3. SI UN DÍA TIENE OTRO NOMBRE EN assets/, PONLO AQUÍ (OPCIONAL) ===
+  const NOMBRES_ESPECIALES = {
+    // Ejemplo si tu día 20 usa cancion19.mp3 o carta-19.jpg:
+   "20-dic": { carta: "carta-19.jpg", cancion: "cancion19.mp3", portada: "portada-19.jpg" }
   };
 
   const CARPETA = "assets";
-  const STORAGE_KEY = "calendario_20dic_1ene_vistas_final";
-  const VERSION = "v1"; // Súbelo (v2, v3...) si quieres romper caché de imágenes
+  const STORAGE_KEY = "calendario_13_cartas_vistas";
 
+  // === VISTOS POR DISPOSITIVO ===
   const leerVistas = () => {
     try {
       return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").map(String));
@@ -55,6 +57,7 @@
     } catch {}
   };
 
+  // === ENCABEZADO (FECHA + CUÁNTAS FALTAN) ===
   const actualizarHeader = (itemActual = null) => {
     const vistas = leerVistas();
     const total = DIAS.length;
@@ -106,7 +109,7 @@
     document.body.appendChild(overlay);
   }
 
-  const detenerAudios = () => {
+  const pausarAudios = () => {
     overlay.querySelectorAll("audio").forEach((a) => {
       a.pause();
       a.removeAttribute("src");
@@ -115,7 +118,7 @@
   };
 
   const cerrarModal = () => {
-    detenerAudios();
+    pausarAudios();
     overlay.classList.remove("is-visible", "is-open");
     actualizarHeader(null);
   };
@@ -126,58 +129,8 @@
     if (e.key === "Escape") cerrarModal();
   });
 
-  const existeArchivo = async (ruta) => {
-    try {
-      const res = await fetch(`${ruta}?v=${VERSION}`, { method: "HEAD", cache: "no-store" });
-      return res.ok;
-    } catch {
-      return false;
-    }
-  };
-
-  const resolverImagen = async (item, tipo) => {
-    const manual = ARCHIVOS_MANUALES[item.id]?.[tipo];
-    if (manual) {
-      const ruta = `${CARPETA}/${manual}`;
-      return (await existeArchivo(ruta)) ? `${ruta}?v=${VERSION}` : null;
-    }
-
-    const candidatos = [
-      `${CARPETA}/${tipo}-${item.dia}.jpg`,
-      `${CARPETA}/${tipo}-${item.id}.jpg`,
-      `${CARPETA}/${tipo}-${item.dia}.png`,
-      `${CARPETA}/${tipo}-${item.dia}.webp`
-    ];
-
-    for (const ruta of candidatos) {
-      if (await existeArchivo(ruta)) return `${ruta}?v=${VERSION}`;
-    }
-    return null;
-  };
-
-  const resolverAudio = async (item) => {
-    const manual = ARCHIVOS_MANUALES[item.id]?.cancion;
-    if (manual) {
-      const ruta = `${CARPETA}/${manual}`;
-      return (await existeArchivo(ruta)) ? `${ruta}?v=${VERSION}` : null;
-    }
-
-    const candidatos = [
-      `${CARPETA}/cancion-${item.dia}.mp3`,
-      `${CARPETA}/cancion-${item.id}.mp3`
-    ];
-
-    for (const ruta of candidatos) {
-      if (await existeArchivo(ruta)) return `${ruta}?v=${VERSION}`;
-    }
-    return null;
-  };
-
-  let tokenApertura = 0;
-
-  const abrirDia = async (item) => {
-    const token = ++tokenApertura;
-
+  // === ABRIR DÍA (CARGA DIRECTA, INSTANTÁNEA) ===
+  const abrirDia = (item) => {
     const vistas = leerVistas();
     vistas.add(item.id);
     guardarVistas(vistas);
@@ -186,7 +139,7 @@
     if (card) card.classList.add("is-opened");
     actualizarHeader(item);
 
-    detenerAudios();
+    pausarAudios();
 
     const cartaArea = overlay.querySelector("[data-carta-area]") || overlay.querySelector(".photo-area");
     const songArea = overlay.querySelector("[data-song-area]") || overlay.querySelector(".song-area");
@@ -195,43 +148,49 @@
     overlay.classList.add("is-visible");
     if (!creadoPorScript) overlay.classList.add("is-open");
 
-    if (songArea) songArea.style.display = "none";
-    if (songPlayer) songPlayer.innerHTML = "";
+    const custom = NOMBRES_ESPECIALES[item.id] || {};
+    const urlCarta = `${CARPETA}/${custom.carta || `carta-${item.dia}.jpg`}`;
+    const urlAudio = `${CARPETA}/${custom.cancion || `cancion-${item.dia}.mp3`}`;
+    const urlPortada = `${CARPETA}/${custom.portada || `portada-${item.dia}.jpg`}`;
+    const titulo = (TITULOS_CANCIONES[item.id] || "").trim() || `Canción ${item.etiqueta}`;
+
+    // 1. Carta directa (sin esperas)
     if (cartaArea) {
-      cartaArea.innerHTML = `<p style="text-align:center;color:#9a858a;padding:32px 0;">Cargando ${item.etiqueta}...</p>`;
+      cartaArea.innerHTML = "";
+      const fig = document.createElement("figure");
+      fig.className = "photo-full";
+      const img = document.createElement("img");
+      img.src = urlCarta;
+      img.alt = `Carta ${item.etiqueta}`;
+      img.decoding = "async";
+      img.onerror = () => {
+        cartaArea.innerHTML = `<p style="text-align:center;color:#9a858a;padding:32px 12px;">Aún no has subido <strong>${urlCarta}</strong>.</p>`;
+      };
+      fig.appendChild(img);
+      cartaArea.appendChild(fig);
     }
 
-    const [urlCarta, urlAudio] = await Promise.all([
-      resolverImagen(item, "carta"),
-      resolverAudio(item)
-    ]);
-
-    if (token !== tokenApertura) return;
-
-    if (cartaArea) {
-      cartaArea.innerHTML = urlCarta
-        ? `<figure class="photo-full"><img src="${urlCarta}" alt="Carta ${item.etiqueta}" decoding="async"></figure>`
-        : `<p style="text-align:center;color:#9a858a;padding:32px 12px;">No existe <strong>assets/carta-${item.dia}.jpg</strong> en el repo.</p>`;
-    }
-
-    if (urlAudio && songArea && songPlayer) {
-      const urlPortada = (await resolverImagen(item, "portada")) || urlCarta || "";
-      if (token !== tokenApertura) return;
-
-      const titulo = (TITULOS_CANCIONES[item.id] || "").trim() || `Canción ${item.etiqueta}`;
-      songArea.style.display = "";
+    // 2. Canción + Portada directa (se oculta sola si aún no subiste el mp3)
+    if (songArea && songPlayer) {
+      songArea.style.display = "block";
       songPlayer.innerHTML = `
         <div class="song-card">
-          ${urlPortada ? `<img class="song-cover" src="${urlPortada}" alt="Portada">` : ""}
+          <img class="song-cover" src="${urlPortada}" alt="Portada" onerror="this.src='${urlCarta}';this.onerror=null;">
           <div class="song-meta">
             <div class="song-title">${titulo}</div>
             <audio controls preload="none" src="${urlAudio}"></audio>
           </div>
         </div>
       `;
+      const audioEl = songPlayer.querySelector("audio");
+      audioEl.addEventListener("error", () => {
+        songArea.style.display = "none";
+        songPlayer.innerHTML = "";
+      }, { once: true });
     }
   };
 
+  // === PINTAR LAS 13 TARJETAS ===
   const vistasIniciales = leerVistas();
   grid.innerHTML = "";
 
