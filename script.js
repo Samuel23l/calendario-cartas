@@ -33,19 +33,22 @@
     "1-ene":  ""
   };
 
-  // === 3. SI UN DÍA TIENE OTRO NOMBRE EN assets/, PONLO AQUÍ (OPCIONAL) ===
+  // === 3. NOMBRES ESPECIALES EN assets/ (OPCIONAL) ===
   const NOMBRES_ESPECIALES = {
-    // Ejemplo si tu día 20 usa cancion19.mp3 o carta-19.jpg:
-   "20-dic": { carta: "carta-19.jpg", cancion: "cancion19.mp3", portada: "portada-19.jpg" }
+    // Ejemplo si el 20 usa archivos con otro nombre:
+    // "20-dic": { carta: "carta-19.jpg", cancion: "cancion19.mp3", portada: "portada-19.jpg" }
   };
 
   const CARPETA = "assets";
+  const TOTAL_CARTAS = DIAS.length;
   const STORAGE_KEY = "calendario_13_cartas_vistas";
 
   // === VISTOS POR DISPOSITIVO ===
   const leerVistas = () => {
     try {
-      return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").map(String));
+      return new Set(
+        JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").map(String)
+      );
     } catch {
       return new Set();
     }
@@ -57,37 +60,62 @@
     } catch {}
   };
 
-  // === ENCABEZADO (FECHA + CUÁNTAS FALTAN) ===
-  const actualizarHeader = (itemActual = null) => {
+  // === CONTADOR, BARRA Y FECHA ===
+  const actualizarContador = (fechaTexto = null) => {
     const vistas = leerVistas();
-    const total = DIAS.length;
-    const abiertas = vistas.size;
-    const faltan = Math.max(0, total - abiertas);
-
-    const fechaEl = document.querySelector("[data-fecha-actual], .current-date, .header-date, .date-label");
-    if (fechaEl) fechaEl.textContent = itemActual ? itemActual.etiqueta : "20 DIC → 1 ENE";
+    const abiertas = Math.min(vistas.size, TOTAL_CARTAS);
+    const faltan = Math.max(0, TOTAL_CARTAS - abiertas);
+    const porcentaje = Math.round((abiertas / TOTAL_CARTAS) * 100);
 
     const fill = document.querySelector(".progress-fill");
-    if (fill) fill.style.width = `${Math.round((abiertas / total) * 100)}%`;
-
-    const faltanEl = document.querySelector("[data-faltan], .remaining-count, .faltan-count");
-    if (faltanEl) {
-      faltanEl.textContent = faltan === 0 ? "¡Todas abiertas!" : `Faltan ${faltan} ${faltan === 1 ? "carta" : "cartas"}`;
-    }
+    if (fill) fill.style.width = `${porcentaje}%`;
 
     const copy = document.querySelector(".progress-copy");
     if (copy) {
       const spans = copy.querySelectorAll("span");
       if (spans.length >= 2) {
-        spans[0].textContent = faltan === 0 ? "Completado" : `Faltan ${faltan} de ${total}`;
-        spans[spans.length - 1].textContent = `${abiertas} / ${total}`;
+        spans[0].textContent =
+          faltan === 0
+            ? "¡Listo! Viste todas las cartas"
+            : `Faltan ${faltan} ${faltan === 1 ? "carta" : "cartas"}`;
+        spans[spans.length - 1].textContent = `${abiertas} / ${TOTAL_CARTAS}`;
+      } else {
+        copy.textContent =
+          faltan === 0
+            ? `Completado (${abiertas}/${TOTAL_CARTAS})`
+            : `Faltan ${faltan} de ${TOTAL_CARTAS}`;
       }
     }
+
+    const faltanEl = document.querySelector(
+      "[data-faltan], .remaining-count, .faltan-count, .contador-faltan"
+    );
+    if (faltanEl) {
+      faltanEl.textContent =
+        faltan === 0 ? "0 faltan" : `${faltan} ${faltan === 1 ? "falta" : "faltan"}`;
+    }
+
+    const vistasEl = document.querySelector(
+      "[data-vistas], .viewed-count, .contador-vistas"
+    );
+    if (vistasEl) {
+      vistasEl.textContent = `${abiertas} / ${TOTAL_CARTAS}`;
+    }
+
+    const fechaEl = document.querySelector(
+      "[data-fecha-actual], .current-date, .header-date, .date-label"
+    );
+    if (fechaEl) {
+      fechaEl.textContent = fechaTexto || "20 DIC → 1 ENE";
+    }
   };
+
+  window.actualizarContadorCalendario = actualizarContador;
 
   const grid = document.querySelector(".calendar-grid");
   if (!grid) return;
 
+  // === MODAL ===
   let overlay = document.querySelector(".overlay");
   const creadoPorScript = !overlay;
   if (!overlay) {
@@ -120,7 +148,7 @@
   const cerrarModal = () => {
     pausarAudios();
     overlay.classList.remove("is-visible", "is-open");
-    actualizarHeader(null);
+    actualizarContador(null);
   };
 
   overlay.querySelector(".overlay-scrim")?.addEventListener("click", cerrarModal);
@@ -129,7 +157,7 @@
     if (e.key === "Escape") cerrarModal();
   });
 
-  // === ABRIR DÍA (CARGA DIRECTA, INSTANTÁNEA) ===
+  // === ABRIR DÍA (CARGA DIRECTA) ===
   const abrirDia = (item) => {
     const vistas = leerVistas();
     vistas.add(item.id);
@@ -137,13 +165,16 @@
 
     const card = grid.querySelector(`[data-day="${item.id}"]`);
     if (card) card.classList.add("is-opened");
-    actualizarHeader(item);
+    actualizarContador(item.etiqueta);
 
     pausarAudios();
 
-    const cartaArea = overlay.querySelector("[data-carta-area]") || overlay.querySelector(".photo-area");
-    const songArea = overlay.querySelector("[data-song-area]") || overlay.querySelector(".song-area");
-    const songPlayer = overlay.querySelector("[data-song-player]") || overlay.querySelector(".song-player");
+    const cartaArea =
+      overlay.querySelector("[data-carta-area]") || overlay.querySelector(".photo-area");
+    const songArea =
+      overlay.querySelector("[data-song-area]") || overlay.querySelector(".song-area");
+    const songPlayer =
+      overlay.querySelector("[data-song-player]") || overlay.querySelector(".song-player");
 
     overlay.classList.add("is-visible");
     if (!creadoPorScript) overlay.classList.add("is-open");
@@ -154,7 +185,6 @@
     const urlPortada = `${CARPETA}/${custom.portada || `portada-${item.dia}.jpg`}`;
     const titulo = (TITULOS_CANCIONES[item.id] || "").trim() || `Canción ${item.etiqueta}`;
 
-    // 1. Carta directa (sin esperas)
     if (cartaArea) {
       cartaArea.innerHTML = "";
       const fig = document.createElement("figure");
@@ -170,7 +200,6 @@
       cartaArea.appendChild(fig);
     }
 
-    // 2. Canción + Portada directa (se oculta sola si aún no subiste el mp3)
     if (songArea && songPlayer) {
       songArea.style.display = "block";
       songPlayer.innerHTML = `
@@ -183,14 +212,18 @@
         </div>
       `;
       const audioEl = songPlayer.querySelector("audio");
-      audioEl.addEventListener("error", () => {
-        songArea.style.display = "none";
-        songPlayer.innerHTML = "";
-      }, { once: true });
+      audioEl.addEventListener(
+        "error",
+        () => {
+          songArea.style.display = "none";
+          songPlayer.innerHTML = "";
+        },
+        { once: true }
+      );
     }
   };
 
-  // === PINTAR LAS 13 TARJETAS ===
+  // === RENDERIZAR TARJETAS ===
   const vistasIniciales = leerVistas();
   grid.innerHTML = "";
 
@@ -213,5 +246,9 @@
     grid.appendChild(btn);
   });
 
-  actualizarHeader(null);
+  window.addEventListener("storage", (e) => {
+    if (e.key === STORAGE_KEY) actualizarContador();
+  });
+
+  actualizarContador(null);
 })();
