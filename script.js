@@ -15,7 +15,7 @@
     { id: "1-ene",  dia: 1,  etiqueta: "1 ene",  titulo: "Una carta para ti" }
   ];
 
-  // Pon aquí los títulos personalizados de cada canción
+  // Títulos de canciones (pon los tuyos aquí)
   const TITULOS_CANCIONES = {
     "20-dic": "una canción que suena en mi cabeza cuando me miras",
     "21-dic": "",
@@ -45,6 +45,23 @@
   const TOTAL = DIAS.length;
   const STORAGE_KEY = "calendario_alli_13_vistas";
 
+  const grid = document.getElementById("calendar") || document.querySelector(".calendar-grid");
+  if (!grid) return;
+
+  const overlay = document.getElementById("letterOverlay") || document.querySelector(".overlay");
+  const letterWindow = document.getElementById("letterWindow") || document.querySelector(".letter-window");
+  const closeBtn = document.getElementById("closeLetter") || document.querySelector(".close-letter");
+  const scrimBtn = document.getElementById("scrim") || document.querySelector(".overlay-scrim");
+  const photoArea = document.getElementById("photoArea") || document.querySelector(".photo-area");
+  const songPlayer = document.getElementById("songPlayer") || document.querySelector(".song-player");
+  const songLabelText = document.querySelector(".song-area .song-label span:last-child");
+  const todayDateText = document.getElementById("todayDateText");
+  const countdownText = document.getElementById("countdownText");
+  const progressText = document.getElementById("progressText");
+  const progressBar = document.getElementById("progressBar");
+  const letterDate = document.getElementById("letterDate");
+  const letterNumber = document.getElementById("letterNumber");
+
   const leerVistas = () => {
     try {
       return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").map(String));
@@ -59,7 +76,7 @@
     } catch {}
   };
 
-  const formatearFechaHoy = () => {
+  const formatearHoy = () => {
     const hoy = new Date();
     return hoy.toLocaleDateString("es-MX", {
       day: "numeric",
@@ -70,67 +87,29 @@
 
   const diasFaltantesAl1Enero = () => {
     const hoy = new Date();
-    const inicioHoy = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
-    const destino = new Date(
-      hoy.getMonth() === 11 ? hoy.getFullYear() + 1 : hoy.getFullYear(),
-      0,
-      1
-    );
-    const diff = Math.ceil((destino - inicioHoy) / (1000 * 60 * 60 * 24));
-    return Math.max(0, diff);
+    const inicio = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+    const meta = new Date(hoy.getMonth() === 11 ? hoy.getFullYear() + 1 : hoy.getFullYear(), 0, 1);
+    return Math.max(0, Math.ceil((meta - inicio) / 86400000));
   };
 
-  const actualizarBarraEstado = (indiceActual = null) => {
+  const actualizarContador = (indiceActual = null) => {
     const vistas = leerVistas();
     const abiertas = Math.min(vistas.size, TOTAL);
-    const cartaNum = indiceActual !== null ? indiceActual + 1 : Math.max(1, abiertas || 1);
+    const faltanCartas = Math.max(0, TOTAL - abiertas);
     const diasRestantes = diasFaltantesAl1Enero();
+    const cartaActual = indiceActual !== null ? indiceActual + 1 : Math.min(TOTAL, abiertas + 1);
 
-    const pill = document.querySelector(
-      "[data-status-pill], .status-pill, .date-pill, .meta-pill"
-    );
-    if (pill) {
-      pill.textContent = `Hoy: ${formatearFechaHoy()} · Carta ${cartaNum} de ${TOTAL} · Faltan ${diasRestantes} ${diasRestantes === 1 ? "día" : "días"} al 1 de enero`;
+    if (todayDateText) todayDateText.textContent = formatearHoy();
+    if (countdownText) {
+      countdownText.textContent =
+        `Carta ${cartaActual} de ${TOTAL} · Faltan ${faltanCartas} ${faltanCartas === 1 ? "carta" : "cartas"} · ${diasRestantes} ${diasRestantes === 1 ? "día" : "días"} al 1 de enero`;
     }
-
-    const fill = document.querySelector(".progress-fill");
-    if (fill) fill.style.width = `${Math.round((abiertas / TOTAL) * 100)}%`;
-
-    const copy = document.querySelector(".progress-copy");
-    if (copy) {
-      const spans = copy.querySelectorAll("span");
-      if (spans.length >= 2) {
-        spans[0].textContent = `Vistas: ${abiertas} de ${TOTAL}`;
-        spans[spans.length - 1].textContent = `${abiertas} / ${TOTAL}`;
-      }
-    }
+    if (progressText) progressText.textContent = `${abiertas} / ${TOTAL}`;
+    if (progressBar) progressBar.style.width = `${Math.round((abiertas / TOTAL) * 100)}%`;
   };
 
-  const grid = document.querySelector(".calendar-grid");
-  if (!grid) return;
-
-  let overlay = document.querySelector(".overlay");
-  const creadoPorScript = !overlay;
-  if (!overlay) {
-    overlay = document.createElement("div");
-    overlay.className = "overlay";
-    overlay.innerHTML = `
-      <button class="overlay-scrim" aria-label="Cerrar"></button>
-      <div class="letter-window is-clean-image">
-        <button class="close-letter" aria-label="Cerrar">×</button>
-        <div class="letter-paper">
-          <div class="photo-area is-full" data-carta-area></div>
-          <div class="song-area" data-song-area style="display:none">
-            <div class="song-label"><span>♫</span><span data-song-title></span></div>
-            <div class="song-player" data-song-player></div>
-          </div>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(overlay);
-  }
-
   const detenerAudio = () => {
+    if (!overlay) return;
     overlay.querySelectorAll("audio").forEach((a) => {
       a.pause();
       a.removeAttribute("src");
@@ -140,12 +119,15 @@
 
   const cerrarModal = () => {
     detenerAudio();
-    overlay.classList.remove("is-visible", "is-open");
-    actualizarBarraEstado(null);
+    if (overlay) {
+      overlay.classList.remove("is-visible");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+    actualizarContador(null);
   };
 
-  overlay.querySelector(".overlay-scrim")?.addEventListener("click", cerrarModal);
-  overlay.querySelector(".close-letter")?.addEventListener("click", cerrarModal);
+  scrimBtn?.addEventListener("click", cerrarModal);
+  closeBtn?.addEventListener("click", cerrarModal);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") cerrarModal();
   });
@@ -156,22 +138,19 @@
     guardarVistas(vistas);
 
     const card = grid.querySelector(`[data-day="${item.id}"]`);
-    if (card) {
-      card.classList.add("is-opened");
-      const cap = card.querySelector(".day-caption");
-      if (cap) cap.textContent = "Ya lo abriste · Visto";
-    }
+    if (card) card.classList.add("is-opened");
 
-    actualizarBarraEstado(index);
+    actualizarContador(index);
     detenerAudio();
 
-    const cartaArea = overlay.querySelector("[data-carta-area]") || overlay.querySelector(".photo-area");
-    const songArea = overlay.querySelector("[data-song-area]") || overlay.querySelector(".song-area");
-    const songTitleEl = overlay.querySelector("[data-song-title]");
-    const songPlayer = overlay.querySelector("[data-song-player]") || overlay.querySelector(".song-player");
+    if (letterWindow) letterWindow.classList.add("is-clean-image");
+    if (letterDate) letterDate.textContent = item.etiqueta.toUpperCase();
+    if (letterNumber) letterNumber.textContent = `CARTA ${index + 1} / ${TOTAL}`;
 
-    overlay.classList.add("is-visible");
-    if (!creadoPorScript) overlay.classList.add("is-open");
+    if (overlay) {
+      overlay.classList.add("is-visible");
+      overlay.setAttribute("aria-hidden", "false");
+    }
 
     const custom = NOMBRES_ESPECIALES[item.id] || {};
     const urlCarta = `${CARPETA}/${custom.carta || `carta-${item.dia}.jpg`}`;
@@ -179,10 +158,14 @@
     const urlPortada = `${CARPETA}/${custom.portada || `portada-${item.dia}.jpg`}`;
     const tituloCancion =
       (TITULOS_CANCIONES[item.id] || "").trim() ||
-      `una canción para el ${item.etiqueta}`;
+      "una canción que suena en mi cabeza cuando me miras";
 
-    if (cartaArea) {
-      cartaArea.innerHTML = "";
+    // Carta JPG limpia (carga directa)
+    if (photoArea) {
+      photoArea.hidden = false;
+      photoArea.classList.add("is-full");
+      photoArea.innerHTML = "";
+
       const fig = document.createElement("figure");
       fig.className = "photo-full";
       const img = document.createElement("img");
@@ -190,19 +173,23 @@
       img.alt = `Carta ${item.etiqueta}`;
       img.decoding = "async";
       img.onerror = () => {
-        cartaArea.innerHTML = `<p style="text-align:center;color:#9a858a;padding:28px 12px;">Aún no está <strong>${urlCarta}</strong> en ${CARPETA}/.</p>`;
+        photoArea.innerHTML = `<p style="text-align:center;color:#9a858a;padding:24px 12px;">No se encontró <strong>${urlCarta}</strong> en ${CARPETA}/.</p>`;
       };
       fig.appendChild(img);
-      cartaArea.appendChild(fig);
+      photoArea.appendChild(fig);
     }
 
-    if (songArea && songPlayer) {
-      if (songTitleEl) songTitleEl.textContent = tituloCancion;
-      songArea.style.display = "block";
+    // Canción + portada (sin usar la carta como portada)
+    if (songLabelText) songLabelText.textContent = tituloCancion;
+    if (songPlayer) {
+      const songArea = songPlayer.closest(".song-area");
+      if (songArea) songArea.style.display = "block";
+
       songPlayer.innerHTML = `
         <div class="song-card">
           <img class="song-cover" src="${urlPortada}" alt="Portada">
           <div class="song-meta">
+            <div class="song-title">${tituloCancion}</div>
             <audio controls preload="metadata" src="${urlAudio}"></audio>
           </div>
         </div>
@@ -214,39 +201,43 @@
       }
 
       const audioEl = songPlayer.querySelector("audio");
-      audioEl.addEventListener(
+      audioEl?.addEventListener(
         "error",
         () => {
-          songArea.style.display = "none";
-          songPlayer.innerHTML = "";
+          if (songArea) songArea.style.display = "none";
+          songPlayer.innerHTML = `<p>La canción de este día aparecerá aquí.</p>`;
         },
         { once: true }
       );
     }
   };
 
+  // Render de las 13 tarjetas
   const vistasIniciales = leerVistas();
   grid.innerHTML = "";
 
   DIAS.forEach((item, index) => {
-    const vista = vistasIniciales.has(item.id);
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "day-card";
     if (item.id === "25-dic") btn.classList.add("is-christmas");
     if (item.id === "31-dic" || item.id === "1-ene") btn.classList.add("is-newyear");
-    if (vista) btn.classList.add("is-opened");
+    if (vistasIniciales.has(item.id)) btn.classList.add("is-opened");
     btn.dataset.day = item.id;
 
     btn.innerHTML = `
       <span class="day-date">${item.etiqueta}</span>
       <span class="envelope"><span>♡</span></span>
-      <span class="day-caption">${vista ? "Ya lo abriste · Visto" : item.titulo}</span>
+      <span class="day-caption">${item.titulo}</span>
     `;
 
     btn.addEventListener("click", () => abrirDia(item, index));
     grid.appendChild(btn);
   });
 
-  actualizarBarraEstado(null);
+  window.addEventListener("storage", (e) => {
+    if (e.key === STORAGE_KEY) actualizarContador(null);
+  });
+
+  actualizarContador(null);
 })();
