@@ -1,21 +1,23 @@
 (() => {
+  const BLOQUEAR_POR_FECHA = true;
+
   const DIAS = [
-    { id: "20-dic", dia: 20, etiqueta: "20 dic", titulo: "Una carta para ti" },
-    { id: "21-dic", dia: 21, etiqueta: "21 dic", titulo: "Una carta para ti" },
-    { id: "22-dic", dia: 22, etiqueta: "22 dic", titulo: "Una carta para ti" },
-    { id: "23-dic", dia: 23, etiqueta: "23 dic", titulo: "Una carta para ti" },
-    { id: "24-dic", dia: 24, etiqueta: "24 dic", titulo: "Una carta para ti" },
-    { id: "25-dic", dia: 25, etiqueta: "25 dic", titulo: "Un día especial" },
-    { id: "26-dic", dia: 26, etiqueta: "26 dic", titulo: "Una carta para ti" },
-    { id: "27-dic", dia: 27, etiqueta: "27 dic", titulo: "Una carta para ti" },
-    { id: "28-dic", dia: 28, etiqueta: "28 dic", titulo: "Una carta para ti" },
-    { id: "29-dic", dia: 29, etiqueta: "29 dic", titulo: "Una carta para ti" },
-    { id: "30-dic", dia: 30, etiqueta: "30 dic", titulo: "Una carta para ti" },
-    { id: "31-dic", dia: 31, etiqueta: "31 dic", titulo: "Una carta para ti" },
-    { id: "1-ene",  dia: 1,  etiqueta: "1 ene",  titulo: "Una carta para ti" }
+    { id: "20-dic", dia: 20, mes: 11, etiqueta: "20 dic", titulo: "Una carta para ti" },
+    { id: "21-dic", dia: 21, mes: 11, etiqueta: "21 dic", titulo: "Una carta para ti" },
+    { id: "22-dic", dia: 22, mes: 11, etiqueta: "22 dic", titulo: "Una carta para ti" },
+    { id: "23-dic", dia: 23, mes: 11, etiqueta: "23 dic", titulo: "Una carta para ti" },
+    { id: "24-dic", dia: 24, mes: 11, etiqueta: "24 dic", titulo: "Una carta para ti" },
+    { id: "25-dic", dia: 25, mes: 11, etiqueta: "25 dic", titulo: "Un día especial" },
+    { id: "26-dic", dia: 26, mes: 11, etiqueta: "26 dic", titulo: "Una carta para ti" },
+    { id: "27-dic", dia: 27, mes: 11, etiqueta: "27 dic", titulo: "Una carta para ti" },
+    { id: "28-dic", dia: 28, mes: 11, etiqueta: "28 dic", titulo: "Una carta para ti" },
+    { id: "29-dic", dia: 29, mes: 11, etiqueta: "29 dic", titulo: "Una carta para ti" },
+    { id: "30-dic", dia: 30, mes: 11, etiqueta: "30 dic", titulo: "Una carta para ti" },
+    { id: "31-dic", dia: 31, mes: 11, etiqueta: "31 dic", titulo: "Una carta para ti" },
+    { id: "1-ene",  dia: 1,  mes: 0,  etiqueta: "1 ene",  titulo: "Una carta para ti" }
   ];
 
-  // Títulos de canciones (dentro de la tarjeta del reproductor)
+ // Títulos de canciones (dentro de la tarjeta del reproductor)
   const TITULOS_CANCIONES = {
     "20-dic": "Reflections — The Neighbourhood",
     "21-dic": "Hasta la Raiz — Natalia Lafourcade",
@@ -35,7 +37,7 @@
   // Frases junto a la nota ♫ (independientes del título de la canción)
   const FRASES_CANCIONES = {
     "20-dic": "una canción que suena en mi cabeza cuando me miras✦",
-    "21-dic": "estoy tan aferrado a ti como dice esta cancion♥",
+    "21-dic": "estoy tan aferrado a ti como dice esta cancion♡",
     "22-dic": "",
     "23-dic": "",
     "24-dic": "",
@@ -93,6 +95,29 @@
     } catch {}
   };
 
+  const obtenerHoySinHora = () => {
+    const hoy = new Date();
+    return new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+  };
+
+  const obtenerCicloInicio = (hoySinHora) => {
+    const anio = hoySinHora.getFullYear();
+    // Si estamos en enero (antes o en el ciclo de año nuevo), el 20 dic corresponde al año anterior
+    return hoySinHora.getMonth() === 0 ? anio - 1 : anio;
+  };
+
+  const fechaDesbloqueoItem = (item, hoySinHora) => {
+    const anioBase = obtenerCicloInicio(hoySinHora);
+    const anioItem = item.mes === 0 ? anioBase + 1 : anioBase;
+    return new Date(anioItem, item.mes, item.dia);
+  };
+
+  const estaDesbloqueado = (item) => {
+    if (!BLOQUEAR_POR_FECHA) return true;
+    const hoy = obtenerHoySinHora();
+    return hoy >= fechaDesbloqueoItem(item, hoy);
+  };
+
   const formatearHoy = () => {
     const hoy = new Date();
     return hoy.toLocaleDateString("es-MX", {
@@ -103,10 +128,18 @@
   };
 
   const diasFaltantesAl1Enero = () => {
-    const hoy = new Date();
-    const inicio = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+    const hoy = obtenerHoySinHora();
     const meta = new Date(hoy.getMonth() === 11 ? hoy.getFullYear() + 1 : hoy.getFullYear(), 0, 1);
-    return Math.max(0, Math.ceil((meta - inicio) / 86400000));
+    return Math.max(0, Math.ceil((meta - hoy) / 86400000));
+  };
+
+  const indiceHoy = () => {
+    const hoy = obtenerHoySinHora();
+    let idx = -1;
+    DIAS.forEach((item, i) => {
+      if (hoy >= fechaDesbloqueoItem(item, hoy)) idx = i;
+    });
+    return idx;
   };
 
   const actualizarContador = (indiceActual = null) => {
@@ -114,7 +147,13 @@
     const abiertas = Math.min(vistas.size, TOTAL);
     const faltanCartas = Math.max(0, TOTAL - abiertas);
     const diasRestantes = diasFaltantesAl1Enero();
-    const cartaActual = indiceActual !== null ? indiceActual + 1 : Math.min(TOTAL, abiertas + 1);
+    const idxHoy = indiceHoy();
+    const cartaActual =
+      indiceActual !== null
+        ? indiceActual + 1
+        : idxHoy >= 0
+          ? idxHoy + 1
+          : 1;
 
     if (todayDateText) todayDateText.textContent = formatearHoy();
     if (countdownText) {
@@ -151,7 +190,7 @@
 
   const precargarSiguiente = (index) => {
     const siguiente = DIAS[index + 1];
-    if (!siguiente) return;
+    if (!siguiente || !estaDesbloqueado(siguiente)) return;
     const nextCustom = NOMBRES_ESPECIALES[siguiente.id] || {};
     const preload = new Image();
     preload.decoding = "async";
@@ -159,6 +198,8 @@
   };
 
   const abrirDia = (item, index) => {
+    if (!estaDesbloqueado(item)) return;
+
     const vistas = leerVistas();
     vistas.add(item.id);
     guardarVistas(vistas);
@@ -242,31 +283,50 @@
     }
   };
 
-  const vistasIniciales = leerVistas();
-  grid.innerHTML = "";
+  const renderCalendario = () => {
+    const vistasIniciales = leerVistas();
+    grid.innerHTML = "";
 
-  DIAS.forEach((item, index) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "day-card";
-    if (item.id === "25-dic") btn.classList.add("is-christmas");
-    if (item.id === "31-dic" || item.id === "1-ene") btn.classList.add("is-newyear");
-    if (vistasIniciales.has(item.id)) btn.classList.add("is-opened");
-    btn.dataset.day = item.id;
+    DIAS.forEach((item, index) => {
+      const desbloqueado = estaDesbloqueado(item);
+      const vista = vistasIniciales.has(item.id);
 
-    btn.innerHTML = `
-      <span class="day-date">${item.etiqueta}</span>
-      <span class="envelope"><span>♡</span></span>
-      <span class="day-caption">${item.titulo}</span>
-    `;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "day-card";
+      if (item.id === "25-dic") btn.classList.add("is-christmas");
+      if (item.id === "31-dic" || item.id === "1-ene") btn.classList.add("is-newyear");
+      if (vista && desbloqueado) btn.classList.add("is-opened");
+      if (!desbloqueado) {
+        btn.classList.add("is-locked");
+        btn.disabled = true;
+        btn.setAttribute("aria-disabled", "true");
+        btn.title = `Disponible el ${item.etiqueta}`;
+      }
+      btn.dataset.day = item.id;
 
-    btn.addEventListener("click", () => abrirDia(item, index));
-    grid.appendChild(btn);
-  });
+      const textoInferior = desbloqueado
+        ? item.titulo
+        : `Abre el ${item.etiqueta}`;
+
+      btn.innerHTML = `
+        <span class="day-date">${item.etiqueta}</span>
+        <span class="envelope"><span>${desbloqueado ? "♡" : "·"}</span></span>
+        <span class="day-caption">${textoInferior}</span>
+      `;
+
+      btn.addEventListener("click", () => abrirDia(item, index));
+      grid.appendChild(btn);
+    });
+  };
 
   window.addEventListener("storage", (e) => {
-    if (e.key === STORAGE_KEY) actualizarContador(null);
+    if (e.key === STORAGE_KEY) {
+      renderCalendario();
+      actualizarContador(null);
+    }
   });
 
+  renderCalendario();
   actualizarContador(null);
 })();
