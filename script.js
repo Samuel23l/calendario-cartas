@@ -35,7 +35,7 @@
   // Frases junto a la nota ♫ (independientes del título de la canción)
   const FRASES_CANCIONES = {
     "20-dic": "una canción que suena en mi cabeza cuando me miras✦",
-    "21-dic": "",
+    "21-dic": "no quiero que te vayas igual como en esta cancion♥",
     "22-dic": "",
     "23-dic": "",
     "24-dic": "",
