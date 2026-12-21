@@ -12,7 +12,7 @@ body{
 /* En celular: fondo sólido estable sin estiramientos ni saltos al hacer scroll */
 @media (min-width:651px){
   body{
-    background:#f8eef0 url("assets/fondo-collage.png") center top / cover fixed no-repeat;
+    background:#f8eef0 url("assets/fondo-collage.jpg") center top / cover fixed no-repeat;
   }
 }
 button{font:inherit}
