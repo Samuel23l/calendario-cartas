@@ -14,12 +14,18 @@ body{
     background-attachment:fixed;
   }
 }
+@media (max-width:650px){
+  body{
+    background-size:100% auto;
+    background-repeat:repeat-y;
+  }
+}
 button{font:inherit}
 .page-shell{width:min(920px,92%);margin:auto;padding:56px 0 32px}
 .hero{
   text-align:center;
   margin:0 auto 40px;
-  background:rgba(255,250,248,0.92);
+  background:rgba(255,250,248,0.82);
   border:1px solid rgba(234,216,221,0.9);
   border-radius:18px;
   padding:28px 20px;
@@ -36,7 +42,7 @@ button{font:inherit}
 .calendar-section{
   max-width:790px;
   margin:auto;
-  background:rgba(255,250,248,0.94);
+  background:rgba(255,250,248,0.86);
   border:1px solid rgba(234,216,221,0.95);
   border-radius:18px;
   padding:28px 24px 32px;
