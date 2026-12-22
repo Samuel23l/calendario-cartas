@@ -21,7 +21,7 @@
   const TITULOS_CANCIONES = {
     "20-dic": "Reflections — The Neighbourhood",
     "21-dic": "Hasta la Raiz — Natalia Lafourcade",
-    "22-dic": "",
+    "22-dic": "Sparks — Coldplay",
     "23-dic": "",
     "24-dic": "",
     "25-dic": "",
@@ -38,7 +38,7 @@
   const FRASES_CANCIONES = {
     "20-dic": "una canción que suena en mi cabeza cuando me miras✦",
     "21-dic": "estoy tan aferrado a ti como dice esta cancion♡",
-    "22-dic": "",
+    "22-dic": "una canción tranquila para decirte lo mucho que te quiero",
     "23-dic": "",
     "24-dic": "",
     "25-dic": "",
