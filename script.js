@@ -39,7 +39,7 @@
     "20-dic": "una canción que suena en mi cabeza cuando me miras✦",
     "21-dic": "estoy tan aferrado a ti como dice esta cancion♡",
     "22-dic": "una canción tranquila para decirte lo mucho que te quiero",
-    "23-dic": "porque estoy loc por ti",
+    "23-dic": "porque estoy loco por ti",
     "24-dic": "",
     "25-dic": "",
     "26-dic": "",
