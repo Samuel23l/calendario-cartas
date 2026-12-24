@@ -308,12 +308,17 @@
       const textoInferior = desbloqueado
         ? item.titulo
         : `Abre el ${item.etiqueta}`;
+      
+const iconoSobre = item.id === "25-dic"
+  ? (desbloqueado ? "🎄" : "🎁")
+  : (desbloqueado ? "♡" : "·");
 
-      btn.innerHTML = `
-        <span class="day-date">${item.etiqueta}</span>
-        <span class="envelope"><span>${desbloqueado ? "♡" : "·"}</span></span>
-        <span class="day-caption">${textoInferior}</span>
-      `;
+btn.innerHTML = `
+  <span class="day-date">${item.etiqueta}</span>
+  <span class="envelope"><span>${iconoSobre}</span></span>
+  <span class="day-caption">${textoInferior}</span>
+`;
+
 
       btn.addEventListener("click", () => abrirDia(item, index));
       grid.appendChild(btn);
