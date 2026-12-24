@@ -62,9 +62,56 @@ button{font:inherit}
 .day-caption{font-size:10px;color:#a1848c}
 .day-card.is-opened{background:#f3e2e8;border-color:#c4899b;box-shadow:inset 0 0 0 2px rgba(193,132,150,0.45)}
 .day-card.is-opened .day-caption::after{content:" · Vista";color:#8f5668;font-weight:700}
-.day-card.is-christmas{background:#f8f5ec;border-color:#ded1b6}
-.day-card.is-christmas .envelope{background:#eee5d2;border-color:#bca77e;color:#917b50}
-.day-card.is-christmas .envelope:before{border-top-color:#dfd2b7}
+.day-card.is-christmas{
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255,244,214,.32) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 76%, rgba(255,244,214,.28) 0 2px, transparent 3px),
+    linear-gradient(155deg,#7d161d 0%,#b8242d 55%,#8f1b22 100%);
+  border:2px solid #d8b24c;
+  box-shadow:0 0 0 2px rgba(216,178,76,.22),0 10px 24px rgba(125,22,29,.28);
+  color:#fff7e4;
+}
+.day-card.is-christmas .day-date,
+.day-card.is-christmas .day-caption{
+  color:#f7e2a6;
+  font-weight:600;
+}
+.day-card.is-christmas .envelope{
+  width:52px;
+  height:36px;
+  background:linear-gradient(180deg,#fff6df 0%,#f2dfb1 100%);
+  border:1.5px solid #d4aa3e;
+  color:#9c1d26;
+  box-shadow:0 4px 10px rgba(0,0,0,.22);
+}
+.day-card.is-christmas .envelope:before{
+  border-left-width:25px;
+  border-right-width:25px;
+  border-top:18px solid #d82b36;
+}
+.day-card.is-christmas::before{
+  content:"🎄";
+  position:absolute;
+  top:6px;
+  right:8px;
+  font-size:15px;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));
+}
+.day-card.is-christmas::after{
+  content:"✦";
+  position:absolute;
+  bottom:7px;
+  left:9px;
+  font-size:13px;
+  color:#f8e4a8;
+  text-shadow:0 0 8px rgba(248,228,168,.85);
+}
+.day-card.is-christmas:not(:disabled):hover{
+  transform:translateY(-4px) scale(1.015);
+  box-shadow:0 0 24px rgba(216,178,76,.65),0 12px 26px rgba(125,22,29,.35);
+  border-color:#f3d67a;
+}
+
 .day-card.is-newyear{background:#f8f1e8;border-color:#d8c4a6}
 .day-card.is-newyear .envelope{background:#eee1ca;border-color:#b99d70;color:#94784b}
 .progress-wrap{width:min(330px,90%);margin:34px auto 0}
