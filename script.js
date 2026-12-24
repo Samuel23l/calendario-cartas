@@ -7,7 +7,7 @@
     { id: "22-dic", dia: 22, mes: 11, etiqueta: "22 dic", titulo: "Una carta para ti" },
     { id: "23-dic", dia: 23, mes: 11, etiqueta: "23 dic", titulo: "Una carta para ti" },
     { id: "24-dic", dia: 24, mes: 11, etiqueta: "24 dic", titulo: "Una carta para ti" },
-    { id: "25-dic", dia: 25, mes: 11, etiqueta: "25 dic", titulo: "Un día especial" },
+    { id: "25-dic", dia: 25, mes: 11, etiqueta: "25 dic", titulo: "Feliz Navidad" },
     { id: "26-dic", dia: 26, mes: 11, etiqueta: "26 dic", titulo: "Una carta para ti" },
     { id: "27-dic", dia: 27, mes: 11, etiqueta: "27 dic", titulo: "Una carta para ti" },
     { id: "28-dic", dia: 28, mes: 11, etiqueta: "28 dic", titulo: "Una carta para ti" },
