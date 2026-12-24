@@ -41,7 +41,7 @@
     "22-dic": "una canción tranquila para decirte lo mucho que te quiero",
     "23-dic": "porque estoy loco por ti♡ ",
     "24-dic": "para que nunca dudes que te amo solo a ti",
-    "25-dic": "",
+    "25-dic": "mi paz en este mundo eres tu Feliz navidad",
     "26-dic": "",
     "27-dic": "",
     "28-dic": "",
