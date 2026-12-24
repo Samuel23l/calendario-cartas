@@ -120,7 +120,7 @@ button{font:inherit}
 }
 .day-card.is-christmas.is-opened .day-caption,
 .day-card.is-christmas.is-opened .day-caption::after{
-  color:#fff6dc;
+  color:#ffd966;
   text-shadow:0 1px 4px rgba(0,0,0,.65);
 }
 
