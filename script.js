@@ -24,7 +24,7 @@
     "22-dic": "Sparks — Coldplay",
     "23-dic": "Loco – León Larregui",
     "24-dic": "K – Eslabon Armado",
-    "25-dic": "",
+    "25-dic": "Apocalypse - Cigarettes After Sex",
     "26-dic": "",
     "27-dic": "",
     "28-dic": "",
