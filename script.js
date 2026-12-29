@@ -28,7 +28,7 @@
     "26-dic": "SIEMPRE SIEMPRE – Eslabon Armado",
     "27-dic": "Luna — Zoé",
     "28-dic": "Those Eyes — New West",
-    "29-dic": "",
+    "29-dic": "golden hour — JVKE",
     "30-dic": "",
     "31-dic": "",
     "1-ene":  ""
@@ -45,7 +45,7 @@
     "26-dic": "Esta cancion dice todo lo que siento por ti♡",
     "27-dic": "tu eres la que alumbra mis noches♡",
     "28-dic": "Me enamoro de ti hasta en los detalles mas pequeños",
-    "29-dic": "",
+    "29-dic": "A tu lado un atardecer es apagado",
     "30-dic": "",
     "31-dic": "",
     "1-ene":  ""
