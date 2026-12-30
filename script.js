@@ -29,7 +29,7 @@
     "27-dic": "Luna — Zoé",
     "28-dic": "Those Eyes — New West",
     "29-dic": "golden hour — JVKE",
-    "30-dic": "",
+    "30-dic": "Lovebomb — The Neighbourhood",
     "31-dic": "",
     "1-ene":  ""
   };
@@ -46,7 +46,7 @@
     "27-dic": "tu eres la que alumbra mis noches♡",
     "28-dic": "Me enamoro de ti hasta en los detalles mas pequeños",
     "29-dic": "A tu lado un atardecer es apagado",
-    "30-dic": "",
+    "30-dic": "Si amor es lo que siento no quiero que pare♡ ",
     "31-dic": "",
     "1-ene":  ""
   };
