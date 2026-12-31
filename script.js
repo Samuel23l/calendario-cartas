@@ -31,7 +31,7 @@
     "29-dic": "golden hour — JVKE",
     "30-dic": "Lovebomb — The Neighbourhood",
     "31-dic": "Dandelions — Ruth B.",
-    "1-ene":  ""
+    "1-ene":  "Yellow — Coldplay"
   };
 
   // Frases junto a la nota ♫ (independientes del título de la canción)
@@ -48,7 +48,7 @@
     "29-dic": "A tu lado un atardecer es apagado",
     "30-dic": "Si amor es lo que siento no quiero que pare♡ ",
     "31-dic": "tengo miles de deseos contigo y espero se cumplan",
-    "1-ene":  ""
+    "1-ene":  "brillas mas que las estrellas, espero seguir a tu lado"
   };
 
   // Excepción del día 20 -> 19
