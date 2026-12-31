@@ -30,7 +30,7 @@
     "28-dic": "Those Eyes — New West",
     "29-dic": "golden hour — JVKE",
     "30-dic": "Lovebomb — The Neighbourhood",
-    "31-dic": "",
+    "31-dic": "Dandelions — Ruth B.",
     "1-ene":  ""
   };
 
@@ -47,7 +47,7 @@
     "28-dic": "Me enamoro de ti hasta en los detalles mas pequeños",
     "29-dic": "A tu lado un atardecer es apagado",
     "30-dic": "Si amor es lo que siento no quiero que pare♡ ",
-    "31-dic": "",
+    "31-dic": "Como dientes de leon, mil deseos y todos contigo este año",
     "1-ene":  ""
   };
 
