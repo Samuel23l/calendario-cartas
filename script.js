@@ -102,7 +102,6 @@
 
   const obtenerCicloInicio = (hoySinHora) => {
     const anio = hoySinHora.getFullYear();
-    // Si estamos en enero (antes o en el ciclo de año nuevo), el 20 dic corresponde al año anterior
     return hoySinHora.getMonth() === 0 ? anio - 1 : anio;
   };
 
@@ -294,15 +293,9 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "day-card";
-     const iconoSobre =
-  item.id === "25-dic"
-    ? (desbloqueado ? "🎄" : "🎁")
-    : item.id === "31-dic"
-      ? (desbloqueado ? "✨" : "·")
-      : item.id === "1-ene"
-        ? (desbloqueado ? "🥂" : "·")
-        : (desbloqueado ? "♡" : "·");
-
+      if (item.id === "25-dic") btn.classList.add("is-christmas");
+      if (item.id === "31-dic") btn.classList.add("is-newyear-eve");
+      if (item.id === "1-ene") btn.classList.add("is-newyear-day");
       if (vista && desbloqueado) btn.classList.add("is-opened");
       if (!desbloqueado) {
         btn.classList.add("is-locked");
@@ -315,17 +308,21 @@
       const textoInferior = desbloqueado
         ? item.titulo
         : `Abre el ${item.etiqueta}`;
-      
-const iconoSobre = item.id === "25-dic"
-  ? (desbloqueado ? "🎄" : "🎁")
-  : (desbloqueado ? "♡" : "·");
 
-btn.innerHTML = `
-  <span class="day-date">${item.etiqueta}</span>
-  <span class="envelope"><span>${iconoSobre}</span></span>
-  <span class="day-caption">${textoInferior}</span>
-`;
+      const iconoSobre =
+        item.id === "25-dic"
+          ? (desbloqueado ? "🎄" : "🎁")
+          : item.id === "31-dic"
+            ? (desbloqueado ? "✨" : "·")
+            : item.id === "1-ene"
+              ? (desbloqueado ? "🥂" : "·")
+              : (desbloqueado ? "♡" : "·");
 
+      btn.innerHTML = `
+        <span class="day-date">${item.etiqueta}</span>
+        <span class="envelope"><span>${iconoSobre}</span></span>
+        <span class="day-caption">${textoInferior}</span>
+      `;
 
       btn.addEventListener("click", () => abrirDia(item, index));
       grid.appendChild(btn);
