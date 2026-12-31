@@ -294,8 +294,15 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "day-card";
-      if (item.id === "25-dic") btn.classList.add("is-christmas");
-      if (item.id === "31-dic" || item.id === "1-ene") btn.classList.add("is-newyear");
+     const iconoSobre =
+  item.id === "25-dic"
+    ? (desbloqueado ? "🎄" : "🎁")
+    : item.id === "31-dic"
+      ? (desbloqueado ? "✨" : "·")
+      : item.id === "1-ene"
+        ? (desbloqueado ? "🥂" : "·")
+        : (desbloqueado ? "♡" : "·");
+
       if (vista && desbloqueado) btn.classList.add("is-opened");
       if (!desbloqueado) {
         btn.classList.add("is-locked");
