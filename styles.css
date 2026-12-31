@@ -124,8 +124,129 @@ button{font:inherit}
   text-shadow:0 1px 4px rgba(0,0,0,.65);
 }
 
-.day-card.is-newyear{background:#f8f1e8;border-color:#d8c4a6}
-.day-card.is-newyear .envelope{background:#eee1ca;border-color:#b99d70;color:#94784b}
+/* ===== 31 DE DICIEMBRE (vino y crema) ===== */
+.day-card.is-newyear-eve{
+  background:
+    radial-gradient(circle at 18% 22%, rgba(246,226,184,.28) 0 1.8px, transparent 2.8px),
+    radial-gradient(circle at 80% 74%, rgba(246,226,184,.24) 0 1.8px, transparent 2.8px),
+    linear-gradient(155deg,#4f141e 0%,#721f2d 55%,#5a1622 100%);
+  border:2px solid #d9b878;
+  box-shadow:0 0 0 2px rgba(217,184,120,.2),0 10px 24px rgba(79,20,30,.28);
+  color:#faf2e4;
+}
+.day-card.is-newyear-eve .day-date,
+.day-card.is-newyear-eve .day-caption{
+  color:#f3ddb0;
+  font-weight:600;
+}
+.day-card.is-newyear-eve .envelope{
+  width:52px;
+  height:36px;
+  background:linear-gradient(180deg,#fcf5e9 0%,#ecdcc2 100%);
+  border:1.5px solid #d4af68;
+  color:#6e1d2a;
+  box-shadow:0 4px 10px rgba(0,0,0,.22);
+}
+.day-card.is-newyear-eve .envelope:before{
+  border-left-width:25px;
+  border-right-width:25px;
+  border-top:18px solid #8a2536;
+}
+.day-card.is-newyear-eve::before{
+  content:"✨";
+  position:absolute;
+  top:6px;
+  right:8px;
+  font-size:14px;
+}
+.day-card.is-newyear-eve::after{
+  content:"✦";
+  position:absolute;
+  bottom:7px;
+  left:9px;
+  font-size:12px;
+  color:#f5dfb3;
+  text-shadow:0 0 8px rgba(245,223,179,.8);
+}
+.day-card.is-newyear-eve:not(:disabled):hover{
+  transform:translateY(-4px) scale(1.015);
+  box-shadow:0 0 22px rgba(217,184,120,.55),0 12px 26px rgba(79,20,30,.35);
+  border-color:#f0d89e;
+}
+.day-card.is-newyear-eve.is-opened{
+  background:
+    radial-gradient(circle at 18% 22%, rgba(246,226,184,.28) 0 1.8px, transparent 2.8px),
+    radial-gradient(circle at 80% 74%, rgba(246,226,184,.24) 0 1.8px, transparent 2.8px),
+    linear-gradient(155deg,#431019 0%,#631a26 55%,#4c121c 100%);
+  border-color:#f0d89e;
+}
+.day-card.is-newyear-eve.is-opened .day-caption,
+.day-card.is-newyear-eve.is-opened .day-caption::after{
+  color:#fff4dc;
+  text-shadow:0 1px 4px rgba(0,0,0,.6);
+}
+
+/* ===== 1 DE ENERO (salvia y hueso) ===== */
+.day-card.is-newyear-day{
+  background:
+    radial-gradient(circle at 20% 24%, rgba(255,255,255,.45) 0 1.8px, transparent 2.8px),
+    radial-gradient(circle at 82% 72%, rgba(255,255,255,.35) 0 1.8px, transparent 2.8px),
+    linear-gradient(155deg,#f4f0e8 0%,#dce5dc 58%,#9db1a1 100%);
+  border:2px solid #8ea393;
+  box-shadow:0 0 0 2px rgba(142,163,147,.2),0 10px 24px rgba(84,107,90,.2);
+  color:#38463c;
+}
+.day-card.is-newyear-day .day-date,
+.day-card.is-newyear-day .day-caption{
+  color:#3f5043;
+  font-weight:600;
+}
+.day-card.is-newyear-day .envelope{
+  width:52px;
+  height:36px;
+  background:linear-gradient(180deg,#fffdf9 0%,#ede7dc 100%);
+  border:1.5px solid #8fa494;
+  color:#4f6655;
+  box-shadow:0 4px 10px rgba(56,70,60,.16);
+}
+.day-card.is-newyear-day .envelope:before{
+  border-left-width:25px;
+  border-right-width:25px;
+  border-top:18px solid #859d8b;
+}
+.day-card.is-newyear-day::before{
+  content:"✧";
+  position:absolute;
+  top:6px;
+  right:9px;
+  font-size:15px;
+  color:#4e6353;
+}
+.day-card.is-newyear-day::after{
+  content:"❀";
+  position:absolute;
+  bottom:7px;
+  left:9px;
+  font-size:13px;
+  color:#586e5d;
+}
+.day-card.is-newyear-day:not(:disabled):hover{
+  transform:translateY(-4px) scale(1.015);
+  box-shadow:0 0 20px rgba(142,163,147,.5),0 12px 26px rgba(84,107,90,.24);
+  border-color:#6d8573;
+}
+.day-card.is-newyear-day.is-opened{
+  background:
+    radial-gradient(circle at 20% 24%, rgba(255,255,255,.45) 0 1.8px, transparent 2.8px),
+    radial-gradient(circle at 82% 72%, rgba(255,255,255,.35) 0 1.8px, transparent 2.8px),
+    linear-gradient(155deg,#ece7dd 0%,#cfdace 58%,#8ea392 100%);
+  border-color:#6d8573;
+}
+.day-card.is-newyear-day.is-opened .day-caption,
+.day-card.is-newyear-day.is-opened .day-caption::after{
+  color:#2b382f;
+}
+
 .progress-wrap{width:min(330px,90%);margin:34px auto 0}
 .progress-copy{display:flex;justify-content:space-between;font-size:10px;color:#9c858b;margin-bottom:8px}
 .progress-track{height:4px;background:#eadce0;border-radius:10px;overflow:hidden}
