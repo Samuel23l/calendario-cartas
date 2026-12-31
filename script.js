@@ -47,7 +47,7 @@
     "28-dic": "Me enamoro de ti hasta en los detalles mas pequeños",
     "29-dic": "A tu lado un atardecer es apagado",
     "30-dic": "Si amor es lo que siento no quiero que pare♡ ",
-    "31-dic": "Como dientes de leon, mil deseos y todos contigo este año",
+    "31-dic": "tengo miles de deseos contigo y espero se cumplan",
     "1-ene":  ""
   };
 
